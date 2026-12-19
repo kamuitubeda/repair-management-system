@@ -134,6 +134,7 @@ table.team .uc.focus em { font-style: normal; font: 700 6.6pt Inter, sans-serif;
 .repo.web { background: var(--amber); color: #fff; }
 .comp td:nth-child(2) { width: 50mm; }
 .link-line { display: block; padding: .4mm 0; }
+a.url { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; color: #1f3a5f; text-decoration: none; border-bottom: .2mm solid #d9a441; word-break: break-all; }
 .kv td:first-child { width: 30mm; font-weight: 600; color: var(--navy); }
 
 figure { margin: 2mm 0 5mm; break-inside: avoid; }
@@ -666,7 +667,7 @@ toast.success(`Data SLA ${res.data.sla.code} berhasil disimpan.`)</code></pre>
   <thead><tr><th>No</th><th>Description</th><th>Link</th></tr></thead>
   <tbody>
     <tr><td>a.</td><td>Video tutorial on YouTube (compulsory, public)</td><td><span class="todo">[Tautan YouTube]</span></td></tr>
-    <tr><td>b.</td><td>Source code on GitHub (compulsory)</td><td><span class="link-line"><span class="repo api">API</span> Backend <code>repair-management-system-api</code>: <span class="todo">[Tautan GitHub]</span></span><span class="link-line"><span class="repo web">Web</span> Frontend <code>repair-management-system</code>: <span class="todo">[Tautan GitHub]</span></span></td></tr>
+    <tr><td>b.</td><td>Source code on GitHub (compulsory)</td><td><span class="link-line"><span class="repo api">API</span> Backend <a class="url" href="https://github.com/kamuitubeda/repair-management-system-api">github.com/kamuitubeda/repair-management-system-api</a></span><span class="link-line"><span class="repo web">Web</span> Frontend <a class="url" href="https://github.com/kamuitubeda/repair-management-system">github.com/kamuitubeda/repair-management-system</a></span></td></tr>
     <tr><td>c.</td><td>Web hosting (optional)</td><td>Tidak ada; aplikasi dijalankan lokal (API port 4000, web port 3000)</td></tr>
     <tr><td>d.</td><td>Another attachment (optional)</td><td>Koleksi Postman <code>postman/RMS-API.postman_collection.json</code> dan environment <code>postman/RMS.postman_environment.json</code> (di repo backend); hasil tugas sebelumnya di Lampiran A dan B</td></tr>
   </tbody>
