@@ -140,6 +140,8 @@ a.url { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; color: #1f3a
 figure { margin: 2mm 0 5mm; break-inside: avoid; }
 figure svg { width: 100%; height: auto; display: block; border: 0.6pt solid var(--rule); border-radius: 2.5mm; padding: 2mm; box-sizing: border-box; background: #fff; }
 figure.img img { width: 100%; height: auto; display: block; border: 0.6pt solid var(--rule); border-radius: 2.5mm; box-sizing: border-box; background: #fff; }
+table.repos td:first-child, table.repos th:first-child { width: 88mm; }
+table.repos a.url { font-size: 7.6pt; word-break: normal; white-space: nowrap; }
 figcaption { font-size: 8pt; color: var(--quiet); margin-top: 1.8mm; text-align: center; }
 figcaption b { color: var(--navy); }
 .fig-tall svg { max-height: 190mm; width: auto; margin: 0 auto; }
@@ -683,23 +685,25 @@ toast.success(`Data SLA ${res.data.sla.code} berhasil disimpan.`)</code></pre>
 <figure class="img"><img src="assets/img/lampiran-b-flowchart.png" alt="Flowchart Proses Bisnis Mengelola Kebijakan SLA (FR-26)"><figcaption><b>Lampiran B.</b> Flowchart Proses Bisnis Mengelola Kebijakan SLA (FR-26)</figcaption></figure>
 
 <h3 id="lc">Lampiran C. Struktur repositori dan cara menjalankan</h3>
-<p>Aplikasi dipecah menjadi dua repositori yang bisa diunggah dan dijalankan terpisah. Frontend berkomunikasi dengan backend hanya lewat REST API.</p>
-<table>
-  <thead><tr><th>Repositori</th><th>Isi</th><th>Folder utama</th></tr></thead>
+<p>Aplikasi dipecah menjadi dua repositori publik di GitHub yang bisa dijalankan terpisah. Frontend berkomunikasi dengan backend hanya lewat REST API.</p>
+<table class="repos">
+  <thead><tr><th>Repositori dan tautan GitHub</th><th>Isi</th><th>Folder utama</th></tr></thead>
   <tbody>
-    <tr><td><span class="repo api">API</span> <code>repair-management-system-api</code></td><td>REST API Express.js 5, mysql2, JWT, bcryptjs; skema dan seed MySQL; koleksi uji Postman</td><td><code>src/</code>, <code>scripts/</code>, <code>database/</code>, <code>postman/</code></td></tr>
-    <tr><td><span class="repo web">Web</span> <code>repair-management-system</code></td><td>Frontend Nuxt 4, shadcn-vue, Tailwind CSS v4; laporan ini</td><td><code>app/</code>, <code>docs/laporan/</code></td></tr>
+    <tr><td><span class="repo api">API</span> <code>repair-management-system-api</code><span class="link-line"><a class="url" href="https://github.com/kamuitubeda/repair-management-system-api">github.com/kamuitubeda/repair-management-system-api</a></span></td><td>REST API Express.js 5, mysql2, JWT, bcryptjs; skema dan seed MySQL; koleksi uji Postman</td><td><code>src/</code>, <code>scripts/</code>, <code>database/</code>, <code>postman/</code></td></tr>
+    <tr><td><span class="repo web">Web</span> <code>repair-management-system</code><span class="link-line"><a class="url" href="https://github.com/kamuitubeda/repair-management-system">github.com/kamuitubeda/repair-management-system</a></span></td><td>Frontend Nuxt 4, shadcn-vue, Tailwind CSS v4; laporan ini</td><td><code>app/</code>, <code>docs/laporan/</code></td></tr>
   </tbody>
 </table>
 <h4>Backend (repo API)</h4>
 <ol>
-  <li><code>cd repair-management-system-api</code>, salin <code>.env.example</code> menjadi <code>.env</code>, isi <code>DB_USER</code>/<code>DB_PASSWORD</code> dan <code>JWT_SECRET</code>.</li>
+  <li><code>git clone https://github.com/kamuitubeda/repair-management-system-api</code> lalu <code>cd repair-management-system-api</code>.</li>
+  <li>Salin <code>.env.example</code> menjadi <code>.env</code>, isi <code>DB_USER</code>/<code>DB_PASSWORD</code> dan <code>JWT_SECRET</code>.</li>
   <li><code>npm install</code> lalu <code>npm run db:setup</code> untuk membuat tabel dan data awal.</li>
   <li><code>npm run dev</code> (port 4000). Cek dengan <code>GET http://localhost:4000/api/v1/health</code>.</li>
 </ol>
 <h4>Frontend (repo Web)</h4>
 <ol>
-  <li><code>cd repair-management-system</code>, salin <code>.env.example</code> menjadi <code>.env</code> bila alamat API bukan <code>http://localhost:4000/api/v1</code> (<code>NUXT_PUBLIC_API_BASE</code>).</li>
+  <li><code>git clone https://github.com/kamuitubeda/repair-management-system</code> lalu <code>cd repair-management-system</code>.</li>
+  <li>Salin <code>.env.example</code> menjadi <code>.env</code> bila alamat API bukan <code>http://localhost:4000/api/v1</code> (<code>NUXT_PUBLIC_API_BASE</code>).</li>
   <li><code>npm install</code> lalu <code>npm run dev</code> (port 3000). Bila frontend berjalan di alamat lain, tambahkan alamat itu ke <code>CORS_ORIGIN</code> di <code>.env</code> backend.</li>
   <li>Akun demo, password <code>password123</code>: <code>pimpinan@rms.test</code> (akses penuh SLA), <code>teknisi@rms.test</code> dan <code>pelapor@rms.test</code> (akses SLA ditolak).</li>
 </ol>
