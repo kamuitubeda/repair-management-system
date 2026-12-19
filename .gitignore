@@ -25,3 +25,6 @@ Thumbs.db
 
 # Local tooling
 .claude/
+
+# Laporan final project (dokumen lokal, tidak ikut repo)
+docs/

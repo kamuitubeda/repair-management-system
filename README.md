@@ -20,7 +20,6 @@ Aplikasi ini membutuhkan backend dari repo terpisah **repair-management-system-a
 │   ├── pages/                 # login.vue, index.vue (Dashboard SLA)
 │   ├── types/  utils/
 │   └── app.vue
-├── docs/laporan/              # laporan final project (HTML Paged.js + PDF)
 ├── components.json            # konfigurasi shadcn-vue
 └── nuxt.config.ts
 ```
