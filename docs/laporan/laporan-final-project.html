@@ -139,6 +139,7 @@ a.url { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; color: #1f3a
 
 figure { margin: 2mm 0 5mm; break-inside: avoid; }
 figure svg { width: 100%; height: auto; display: block; border: 0.6pt solid var(--rule); border-radius: 2.5mm; padding: 2mm; box-sizing: border-box; background: #fff; }
+figure.img img { width: 100%; height: auto; display: block; border: 0.6pt solid var(--rule); border-radius: 2.5mm; box-sizing: border-box; background: #fff; }
 figcaption { font-size: 8pt; color: var(--quiet); margin-top: 1.8mm; text-align: center; }
 figcaption b { color: var(--navy); }
 .fig-tall svg { max-height: 190mm; width: auto; margin: 0 auto; }
@@ -675,11 +676,11 @@ toast.success(`Data SLA ${res.data.sla.code} berhasil disimpan.`)</code></pre>
 
 <h3 id="la">Lampiran A. Daftar endpoint API (tugas sebelumnya)</h3>
 <p>Rancangan 13 endpoint dari tugas sebelumnya. Semua endpoint ini diimplementasikan apa adanya. Penambahannya hanya endpoint login, profil, dan data dropdown, serta 401/403 pada endpoint <code>/slas</code> karena endpoint tersebut juga dilindungi login dan hak akses.</p>
-<div class="shot"><span class="todo">[Gambar]</span> Tabel endpoint dari tugas sebelumnya (No, Service, Operation, Method, Endpoint, Request, Response, Status Code)</div>
+<figure class="img"><img src="assets/img/lampiran-a-endpoint.png" alt="Tabel 13 endpoint API Mengelola Kebijakan SLA"><figcaption><b>Lampiran A.</b> Tabel 13 endpoint dari tugas sebelumnya</figcaption></figure>
 
 <h3 id="lb">Lampiran B. Flowchart proses bisnis FR-26 (tugas sebelumnya)</h3>
 <p>Flowchart Mengelola Kebijakan SLA dengan empat cabang: Tambah, Lihat, Ubah, dan Hapus. Setiap keputusan di flowchart ini dipetakan ke service di bagian 2e.</p>
-<div class="shot" style="height:90mm"><span class="todo">[Gambar]</span> Flowchart "Proses Bisnis Mengelola Kebijakan SLA (FR-26)"</div>
+<figure class="img"><img src="assets/img/lampiran-b-flowchart.png" alt="Flowchart Proses Bisnis Mengelola Kebijakan SLA (FR-26)"><figcaption><b>Lampiran B.</b> Flowchart Proses Bisnis Mengelola Kebijakan SLA (FR-26)</figcaption></figure>
 
 <h3 id="lc">Lampiran C. Struktur repositori dan cara menjalankan</h3>
 <p>Aplikasi dipecah menjadi dua repositori yang bisa diunggah dan dijalankan terpisah. Frontend berkomunikasi dengan backend hanya lewat REST API.</p>
