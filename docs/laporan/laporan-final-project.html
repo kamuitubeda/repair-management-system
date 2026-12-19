@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Final Project – Repair Management System (FR-26)</title>
+<!-- Dibuka di browser: Paged.js memecah halaman A4. Cetak ke PDF dengan Ctrl+P (margin: None, Background graphics: on). -->
+<script>window.PagedConfig = { after: () => { window.__pagedDone = true } }</script>
+<script src="assets/paged.polyfill.min.js"></script>
+<style>
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-600-italic.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+:root {
+  --navy: #1b2a4a; --accent: #1d4ed8; --amber: #d97706; --amber-soft: #fde7c2;
+  --ink: #1f2937; --quiet: #5b6472; --rule: #d8dde5; --tint: #f2f4f7;
+}
+@page {
+  size: A4;
+  margin: 24mm 20mm 22mm 20mm;
+  @top-left { content: "Repair Management System · FR-26"; font: 500 8pt Inter, sans-serif; color: #5b6472; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: string(chapter); font: 500 8pt Inter, sans-serif; color: #5b6472; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-center { content: "—  " counter(page) "  —"; font: 600 9pt Inter, sans-serif; color: #1b2a4a; }
+}
+@page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@page toc { @top-right { content: "Daftar Isi"; } }
+
+html { font-size: 10.5pt; }
+body { margin: 0; font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, h4, th, figcaption, .question, .lead, .chip { font-family: Inter, 'Segoe UI', sans-serif; }
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 3.2mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.86em; background: #eef1f6; padding: 0.2mm 1mm; border-radius: 1mm; }
+pre { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 8pt; line-height: 1.45; background: #0f1b33; color: #e6ebf5; padding: 4mm 5mm; border-radius: 2.5mm; margin: 0 0 4mm; white-space: pre-wrap; break-inside: avoid; border-left: 1.2mm solid var(--amber); }
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+pre .c { color: #8ea3c7; }
+a { color: var(--accent); text-decoration: none; }
+.todo { font-family: Inter, sans-serif; font-weight: 600; font-size: 0.85em; color: #8a4b00; background: var(--amber-soft); padding: 0.2mm 1.4mm; border-radius: 1mm; }
+
+/* ---------- Sampul ---------- */
+.cover { page: cover; height: 297mm; width: 210mm; position: relative; overflow: hidden; background: #fbfaf7; break-after: page; }
+.cover .band { position: absolute; inset: 0 0 auto 0; height: 92mm; background: var(--navy); }
+.cover .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10mm; height: 20mm; background: #fbfaf7; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.cover .ring { position: absolute; border-radius: 50%; border: 1.6mm solid var(--amber); opacity: .9; }
+.cover .ring.r1 { width: 46mm; height: 46mm; right: -12mm; top: -14mm; }
+.cover .ring.r2 { width: 18mm; height: 18mm; right: 40mm; top: 30mm; border-width: 1mm; opacity: .6; }
+.cover .dots { position: absolute; left: 16mm; top: 14mm; width: 40mm; height: 22mm; background-image: radial-gradient(#ffffff55 1.1pt, transparent 1.2pt); background-size: 4mm 4mm; }
+.cover .kicker { position: absolute; left: 22mm; top: 44mm; font: 600 9pt Inter, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #ffd28a; }
+.cover .course { position: absolute; left: 22mm; top: 52mm; right: 22mm; font: 500 12pt Inter, sans-serif; color: #dfe6f4; }
+.cover .art { position: absolute; left: 50%; top: 78mm; width: 140mm; transform: translateX(-50%); }
+.cover h1 { position: absolute; left: 22mm; right: 22mm; top: 190mm; margin: 0; font: 700 25pt/1.15 Inter, sans-serif; color: var(--navy); letter-spacing: -.01em; }
+.cover h1 small { display: block; font: 500 12.5pt/1.4 'Source Serif 4', serif; color: var(--quiet); margin-top: 3mm; letter-spacing: 0; }
+.cover .accent-bar { position: absolute; left: 22mm; top: 184mm; width: 18mm; height: 1.6mm; background: var(--amber); border-radius: 1mm; }
+.cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 18mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 10mm; font: 400 9.5pt/1.45 Inter, sans-serif; color: var(--ink); border-top: 0.6pt solid var(--rule); padding-top: 5.5mm; }
+.cover .meta .person { font-weight: 600; color: var(--navy); }
+.cover .meta .id { display: block; font-size: 8.5pt; color: var(--quiet); }
+.cover .meta .span { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+.cover .meta .span > b { grid-column: 1 / -1; }
+.cover .meta b { display: block; font-weight: 600; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: .6mm; }
+
+/* ---------- Daftar isi ---------- */
+.toc { page: toc; break-after: page; }
+.toc h2 { font: 700 20pt Inter, sans-serif; color: var(--navy); margin: 0 0 2mm; }
+.toc ol { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: none; }
+.toc li { margin: 0; }
+.toc a { display: flex; align-items: baseline; color: var(--ink); padding: 1.6mm 0; font-family: Inter, sans-serif; font-size: 10pt; }
+.toc a .lbl { flex: none; }
+.toc a .dots { flex: 1; border-bottom: 0.8pt dotted #b7bfcc; margin: 0 2mm; transform: translateY(-1mm); }
+.toc a::after { content: target-counter(attr(href), page); font-weight: 600; color: var(--navy); min-width: 6mm; text-align: right; }
+.toc .lvl1 > a { font-weight: 600; font-size: 11pt; color: var(--navy); padding-top: 3.4mm; border-top: 0.6pt solid var(--rule); }
+.toc .lvl1:first-child > a { border-top: none; }
+.toc .lvl2 > a { padding-left: 7mm; }
+.toc .lvl3 > a { padding-left: 14mm; font-size: 9pt; color: var(--quiet); }
+.toc .note { margin-top: 8mm; font: 400 8.5pt Inter, sans-serif; color: var(--quiet); }
+
+/* ---------- Bab ---------- */
+.chapter { break-before: page; }
+.chapter-head { display: grid; grid-template-columns: 22mm 1fr 26mm; align-items: center; gap: 4mm; margin: 0 0 6mm; padding-bottom: 4mm; }
+.chapter-num { font: 700 30pt/1 Inter, sans-serif; color: transparent; -webkit-text-stroke: 0.9pt var(--navy); }
+.chapter-title h2 { font: 700 18pt/1.2 Inter, sans-serif; color: var(--navy); margin: 0 0 2mm; string-set: chapter content(text); }
+.chapter-icon svg { width: 26mm; height: 26mm; display: block; }
+.ornament-rule { display: flex; align-items: center; gap: 2mm; width: 60mm; }
+.ornament-rule span { flex: 1; height: 0.8pt; background: var(--amber); }
+.ornament-rule span:last-child { flex: 3; background: var(--rule); }
+.ornament-rule i { width: 2.2mm; height: 2.2mm; background: var(--amber); transform: rotate(45deg); }
+.lead { font-size: 10.5pt; color: var(--ink); background: var(--tint); border-radius: 2.5mm; padding: 4mm 5mm; margin-bottom: 5mm; line-height: 1.55; }
+
+h3 { font: 600 12.5pt/1.3 Inter, sans-serif; color: var(--navy); margin: 7mm 0 3mm; break-after: avoid; display: flex; align-items: center; gap: 2.4mm; }
+h3::before { content: ""; width: 2mm; height: 2mm; background: var(--amber); transform: rotate(45deg); flex: none; }
+h4 { font: 600 10.5pt Inter, sans-serif; color: var(--ink); margin: 5mm 0 2mm; break-after: avoid; }
+h3 .sub, h4 .sub { font-weight: 500; color: var(--quiet); }
+
+.question { position: relative; margin: 0 0 4mm; padding: 3mm 4mm 3mm 5mm; border-left: 1.1mm solid var(--amber); background: #fffaf0; border-radius: 0 2mm 2mm 0; font-size: 9pt; color: #4b3a1a; break-inside: avoid; break-after: avoid; }
+.question p { margin: 0; font-style: italic; }
+.q-label { display: inline-block; font: 700 6.8pt Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin-bottom: .8mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 5mm; font: 400 8.6pt/1.4 Inter, sans-serif; break-inside: avoid; }
+table.compact { break-inside: auto; }
+.new-page { break-before: page; }
+thead { display: table-header-group; }
+th { background: var(--navy); color: #fff; font-weight: 600; text-align: left; padding: 1.8mm 2.2mm; font-size: 8pt; }
+th:first-child { border-top-left-radius: 1.6mm; } th:last-child { border-top-right-radius: 1.6mm; }
+td { padding: 1.7mm 2.2mm; border-bottom: 0.6pt solid var(--rule); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #f7f8fb; }
+table.compact { font-size: 7.4pt; }
+table.compact th { font-size: 7.2pt; padding: 1.6mm 1.6mm; }
+table.compact td { padding: 1.4mm 1.6mm; }
+table.compact code { font-size: 0.92em; padding: 0 .6mm; }
+td.pass { color: #0f7a3d; font-weight: 600; white-space: nowrap; }
+td.pass::before { content: "✓ "; }
+table.team { font-size: 8.2pt; }
+table.team td:nth-child(2) { width: 30mm; font-weight: 500; }
+table.team td:nth-child(4) { width: 24mm; }
+table.team .uc { display: block; padding: .35mm 0; }
+table.team .uc code { font-size: .86em; color: var(--navy); background: #e8ecf3; }
+table.team .uc.star code::after { content: "*"; color: var(--amber); font-weight: 700; margin-left: .4mm; }
+table.team .sub-id { display: block; font-size: .9em; color: var(--quiet); }
+table.team tr.me td { background: #fff6e6 !important; border-bottom-color: #f0d49c; }
+table.team tr.me td:first-child { box-shadow: inset 1.1mm 0 0 var(--amber); }
+table.team .uc.focus { margin: .8mm -1.2mm; padding: .9mm 1.2mm; background: var(--amber-soft); border-radius: 1.2mm; }
+table.team .uc.focus em { font-style: normal; font: 700 6.6pt Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--amber); border-radius: 1mm; padding: .2mm 1.2mm; margin-left: 1mm; vertical-align: .2mm; }
+.repo { display: inline-block; font: 700 6.4pt/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: .7mm 1.3mm; border-radius: 1mm; vertical-align: .3mm; margin-right: .6mm; }
+.repo.api { background: var(--navy); color: #fff; }
+.repo.web { background: var(--amber); color: #fff; }
+.comp td:nth-child(2) { width: 50mm; }
+.link-line { display: block; padding: .4mm 0; }
+.kv td:first-child { width: 30mm; font-weight: 600; color: var(--navy); }
+
+figure { margin: 2mm 0 5mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; border: 0.6pt solid var(--rule); border-radius: 2.5mm; padding: 2mm; box-sizing: border-box; background: #fff; }
+figcaption { font-size: 8pt; color: var(--quiet); margin-top: 1.8mm; text-align: center; }
+figcaption b { color: var(--navy); }
+.fig-tall svg { max-height: 190mm; width: auto; margin: 0 auto; }
+
+.callout { display: flex; gap: 3mm; align-items: flex-start; border: 0.6pt dashed #e0b56b; background: #fffaf0; border-radius: 2mm; padding: 3mm 4mm; margin: 0 0 4mm; font: 400 9pt Inter, sans-serif; break-inside: avoid; }
+.callout .ico { flex: none; width: 6mm; height: 6mm; border-radius: 50%; background: var(--amber); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 8pt; }
+.shot { border: 0.8pt dashed #b7bfcc; border-radius: 2.5mm; height: 52mm; display: grid; place-items: center; color: var(--quiet); font: 500 9pt Inter, sans-serif; margin: 0 0 5mm; background: repeating-linear-gradient(135deg, #fafbfc 0 4mm, #f3f5f8 4mm 8mm); text-align: center; padding: 0 8mm; }
+.end-ornament { text-align: center; margin-top: 12mm; color: var(--amber); letter-spacing: 4mm; font-size: 9pt; }
+
+@media screen {
+  body { background: #e9ecf1; }
+  .pagedjs_pages { display: flex; flex-direction: column; align-items: center; gap: 8mm; padding: 10mm 0; }
+  .pagedjs_page { background: #fff; box-shadow: 0 2px 14px rgba(15, 27, 51, .18); }
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="band"></div><div class="dots"></div><div class="ring r1"></div><div class="ring r2"></div>
+  <div class="kicker">Tugas UAS · Final Project Individu</div>
+  <div class="course">System Development and Implementation<br/>(Pengembangan dan Penerapan Sistem)</div>
+  <div class="art"><svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, sans-serif">
+  <defs>
+    <pattern id="cv-dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#c7d2e8"/></pattern>
+  </defs>
+  <!-- latar: gumpalan lembut + titik -->
+  <path d="M 52 150 C 40 80 120 34 210 40 C 300 46 392 78 396 160 C 400 240 330 292 220 290 C 110 288 64 230 52 150 Z" fill="#fde7c2" opacity=".55"/>
+  <rect x="14" y="30" width="120" height="90" fill="url(#cv-dots)"/>
+  <rect x="300" y="196" width="110" height="80" fill="url(#cv-dots)"/>
+  <rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(0 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(45 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(90 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(135 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(180 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(225 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(270 46 84)"/><rect x="42.04" y="60.96" width="7.92" height="9" rx="2" fill="#dfe6f4" transform="rotate(315 46 84)"/><circle cx="46" cy="84" r="18" fill="#dfe6f4"/><circle cx="46" cy="84" r="6.84" fill="#fbfaf7"/>
+  <rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(0 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(45 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(90 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(135 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(180 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(225 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(270 392 140)"/><rect x="389.58" y="125.92" width="4.84" height="5.5" rx="2" fill="#f3d4a0" transform="rotate(315 392 140)"/><circle cx="392" cy="140" r="11" fill="#f3d4a0"/><circle cx="392" cy="140" r="4.18" fill="#fbfaf7"/>
+
+  <!-- gedung -->
+  <g transform="translate(-20 0)">
+    <path d="M 30 150 L 84 116 L 138 150 Z" fill="#1b2a4a" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+    <rect x="38" y="148" width="92" height="116" rx="4" fill="#fff" stroke-width="3" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="52" y="164" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/><rect x="76" y="164" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/><rect x="100" y="164" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="194" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/><rect x="76" y="194" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/><rect x="100" y="194" width="16" height="20" rx="2.5" fill="#e3eafc" stroke-width="2" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 103 194 l 6 6 l -5 4 l 7 8" fill="none" stroke="#b42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="230" width="24" height="34" rx="2" fill="#1b2a4a"/>
+    <path d="M 120 128 L 136 156 L 104 156 Z" fill="#b42318" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="118.6" y="136" width="2.8" height="10" rx="1.4" fill="#fff"/><circle cx="120" cy="150.5" r="1.7" fill="#fff"/>
+  </g>
+
+  <!-- monitor dashboard SLA -->
+  <g>
+    <rect x="126" y="83" width="206" height="150" rx="12" fill="#1b2a4a" opacity=".12"/>
+    <rect x="122" y="78" width="206" height="150" rx="12" fill="#fff" stroke-width="3" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 122 104 V 90 a 12 12 0 0 1 12 -12 H 316 a 12 12 0 0 1 12 12 V 104 Z" fill="#1b2a4a"/>
+    <circle cx="136" cy="91" r="3.2" fill="#d97706"/><circle cx="147" cy="91" r="3.2" fill="#fff" opacity=".7"/><circle cx="158" cy="91" r="3.2" fill="#fff" opacity=".35"/>
+    <text x="172" y="95" font-size="9.5" font-weight="600" fill="#fff">Manajemen SLA</text>
+    <rect x="138" y="112" width="20" height="4" rx="2" fill="#9aa3b0"/><rect x="182" y="112" width="24" height="4" rx="2" fill="#9aa3b0"/><rect x="232" y="112" width="30" height="4" rx="2" fill="#9aa3b0"/>
+    <rect x="138" y="122" width="34" height="7" rx="3.5" fill="#c3cad6"/>
+      <rect x="182" y="119" width="38" height="13" rx="6.5" fill="#b42318" opacity=".18"/><rect x="188" y="123" width="26" height="5" rx="2.5" fill="#b42318"/>
+      <rect x="232" y="122" width="64" height="7" rx="3.5" fill="#e1e5ec"/>
+      <line x1="134" y1="138" x2="316" y2="138" stroke="#eef0f4" stroke-width="1.5"/><rect x="138" y="147" width="34" height="7" rx="3.5" fill="#c3cad6"/>
+      <rect x="182" y="144" width="38" height="13" rx="6.5" fill="#d97706" opacity=".18"/><rect x="188" y="148" width="26" height="5" rx="2.5" fill="#d97706"/>
+      <rect x="232" y="147" width="50" height="7" rx="3.5" fill="#e1e5ec"/>
+      <line x1="134" y1="163" x2="316" y2="163" stroke="#eef0f4" stroke-width="1.5"/><rect x="138" y="172" width="34" height="7" rx="3.5" fill="#c3cad6"/>
+      <rect x="182" y="169" width="38" height="13" rx="6.5" fill="#1d4ed8" opacity=".18"/><rect x="188" y="173" width="26" height="5" rx="2.5" fill="#1d4ed8"/>
+      <rect x="232" y="172" width="72" height="7" rx="3.5" fill="#e1e5ec"/>
+      <line x1="134" y1="188" x2="316" y2="188" stroke="#eef0f4" stroke-width="1.5"/><rect x="138" y="197" width="34" height="7" rx="3.5" fill="#c3cad6"/>
+      <rect x="182" y="194" width="38" height="13" rx="6.5" fill="#0f7a3d" opacity=".18"/><rect x="188" y="198" width="26" height="5" rx="2.5" fill="#0f7a3d"/>
+      <rect x="232" y="197" width="40" height="7" rx="3.5" fill="#e1e5ec"/>
+      
+    <path d="M 207 228 L 201 256 H 249 L 243 228 Z" fill="#e3e7ee" stroke-width="3" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="177" y="254" width="96" height="9" rx="4.5" fill="#fff" stroke-width="3" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <!-- jam SLA -->
+  <g>
+    <circle cx="338" cy="97" r="44" fill="#1b2a4a" opacity=".12"/>
+    <circle cx="334" cy="92" r="44" fill="#fff" stroke-width="4" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 334 48 A 44 44 0 0 1 377.3 84.4" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+    <line x1="334" y1="62" x2="334" y2="57" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="349" y1="66.01923788646684" x2="351.5" y2="61.68911086754464" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="359.98076211353316" y1="77" x2="364.3108891324554" y2="74.5" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="364" y1="92" x2="369" y2="92" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="359.98076211353316" y1="107" x2="364.3108891324554" y2="109.5" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="349" y1="117.98076211353316" x2="351.5" y2="122.31088913245536" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="334" y1="122" x2="334" y2="127" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="319" y1="117.98076211353316" x2="316.5" y2="122.31088913245536" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="308.01923788646684" y1="107.00000000000001" x2="303.6891108675446" y2="109.50000000000001" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="304" y1="92" x2="299" y2="92" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="308.01923788646684" y1="77" x2="303.6891108675446" y2="74.5" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/><line x1="319" y1="66.01923788646684" x2="316.5" y2="61.689110867544656" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 334 92 L 334 66" stroke="#1b2a4a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 334 92 L 352 103" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="334" cy="92" r="4.5" fill="#1b2a4a"/>
+    <rect x="326" y="40" width="16" height="8" rx="2" fill="#1b2a4a"/>
+    <rect x="304" y="141" width="60" height="18" rx="9" fill="#1b2a4a"/>
+    <text x="334" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SLA 24 jam</text>
+  </g>
+
+  <!-- tanah -->
+  <line x1="18" y1="264" x2="402" y2="264" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- alat: kunci pas dan obeng bersilang -->
+  <g transform="translate(348 246) scale(.82)">
+    <g transform="rotate(-38)"><g>
+    <g transform="translate(4 5)" fill="#1b2a4a" opacity=".12"><rect x="-12" y="18" width="24" height="60" rx="10"/><rect x="-3.5" y="-78" width="7" height="100"/></g>
+    <path d="M -3.5 -66 L -5 -80 L 5 -80 L 3.5 -66 Z" fill="#c9d0dc" stroke-width="2.5" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-3.5" y="-68" width="7" height="84" fill="#dde2ea" stroke-width="2.5" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-7" y="10" width="14" height="12" rx="2" fill="#fff" stroke-width="2.5" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-12" y="20" width="24" height="60" rx="10" fill="#1d4ed8" stroke-width="3.5" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="-5" y1="34" x2="-5" y2="42" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><line x1="5" y1="34" x2="5" y2="42" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><line x1="-5" y1="46" x2="-5" y2="54" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><line x1="5" y1="46" x2="5" y2="54" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><line x1="-5" y1="58" x2="-5" y2="66" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><line x1="5" y1="58" x2="5" y2="66" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  </g></g>
+    <g transform="rotate(38)"><g>
+    <path d="M -7 -53.2650060048048 A 20 20 0 0 1 -7 -90.7349939951952 L -7 -70 L 7 -70 L 7 -90.7349939951952 A 20 20 0 0 1 7 -53.2650060048048 L 7 50.7335008385784 A 15 15 0 1 1 -7 50.7335008385784 Z M 7 64 A 7 7 0 1 0 -7 64 A 7 7 0 1 0 7 64 Z" transform="translate(4 5)" fill="#1b2a4a" opacity=".12" fill-rule="evenodd"/>
+    <path d="M -7 -53.2650060048048 A 20 20 0 0 1 -7 -90.7349939951952 L -7 -70 L 7 -70 L 7 -90.7349939951952 A 20 20 0 0 1 7 -53.2650060048048 L 7 50.7335008385784 A 15 15 0 1 1 -7 50.7335008385784 Z M 7 64 A 7 7 0 1 0 -7 64 A 7 7 0 1 0 7 64 Z" fill="#d97706" fill-rule="evenodd" stroke-width="3.5" stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="-1.5" y1="-47.2650060048048" x2="-1.5" y2="42.7335008385784" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <line x1="-4" y1="-6" x2="4" y2="-6" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <line x1="-4" y1="2" x2="4" y2="2" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  </g></g>
+  </g>
+
+  <path d="M 30 49 Q 30 56 37 56 Q 30 56 30 63 Q 30 56 23 56 Q 30 56 30 49 Z" fill="#d97706"/><path d="M 206 16 Q 206 22 212 22 Q 206 22 206 28 Q 206 22 200 22 Q 206 22 206 16 Z" fill="#d97706"/><path d="M 404 216 Q 404 222 410 222 Q 404 222 404 228 Q 404 222 398 222 Q 404 222 404 216 Z" fill="#d97706"/><path d="M 150 285 Q 150 290 155 290 Q 150 290 150 295 Q 150 290 145 290 Q 150 290 150 285 Z" fill="#1d4ed8"/>
+</svg></div>
+  <div class="accent-bar"></div>
+  <h1>Repair Management System<small>Modul Mengelola Kebijakan SLA (FR-26): arsitektur SOA, implementasi Node.js, dan aplikasi web</small></h1>
+  <div class="meta">
+    <div><b>Disusun oleh</b><span class="person">Saad Ahyat Hasan</span><span class="id">NRP 6026261023</span></div>
+    <div><b>Program studi</b>S2 Sistem Informasi, ITS<span class="id">Desember 2026</span></div>
+    <div class="span"><b>Dosen pengampu</b>
+      <div><span class="person">Assoc. Prof. Dr. Ir. Aris Tjahyanto, M.Kom.</span><span class="id">NIP 196503101991021001</span></div>
+      <div><span class="person">Dr. Rarasmaya Indraswari, S.Kom., M.Kom.</span><span class="id">NIP 199507172024062002</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="toc">
+  <h2>Daftar Isi</h2>
+  <div class="ornament-rule"><span></span><i></i><span></span></div>
+  <ol>
+    <li class="lvl1"><a href="#s1"><span class="lbl">1. Overview proyek</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s1a"><span class="lbl">1a. Pembagian tugas</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s1b"><span class="lbl">1b. Latar belakang, masalah, dan tujuan</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s1c"><span class="lbl">1c. Pemetaan kebutuhan ke use case</span><span class="dots"></span></a></li>
+    <li class="lvl1"><a href="#s2"><span class="lbl">2. Arsitektur SOA</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s2a"><span class="lbl">2a. Arsitektur akhir dan fungsi setiap layer</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s2b"><span class="lbl">2b. Daftar service dan cara mengaksesnya</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s2c"><span class="lbl">2c. Implementasi service dengan Node.js dan database</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s2d"><span class="lbl">2d. Parameter input, nilai kembali, dan komunikasi ke client</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s2e"><span class="lbl">2e. Flowchart orkestrasi dengan underlying service</span><span class="dots"></span></a></li>
+    <li class="lvl1"><a href="#s3"><span class="lbl">3. Video tutorial</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s3a"><span class="lbl">3a. Sisi server: service Tambah SLA dengan Node.js</span><span class="dots"></span></a></li>
+    <li class="lvl3"><a href="#s3a3"><span class="lbl">3a-iii. Skenario uji SUCCESS dan FAILED</span><span class="dots"></span></a></li>
+    <li class="lvl3"><a href="#s3a4"><span class="lbl">3a-iv. Pengujian dengan Postman</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#s3b"><span class="lbl">3b. Sisi client: aplikasi web</span><span class="dots"></span></a></li>
+    <li class="lvl1"><a href="#s4"><span class="lbl">4. Lampiran</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#la"><span class="lbl">Lampiran A. Daftar endpoint API (tugas sebelumnya)</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#lb"><span class="lbl">Lampiran B. Flowchart proses bisnis FR-26</span><span class="dots"></span></a></li>
+    <li class="lvl2"><a href="#lc"><span class="lbl">Lampiran C. Struktur repositori dan cara menjalankan</span><span class="dots"></span></a></li>
+  </ol>
+  <p class="note">Bagian bertanda <span class="todo">[diisi]</span> berisi data kelompok, tautan, atau tangkapan layar yang perlu dilengkapi.</p>
+</section>
+
+
+<section class="chapter" id="s1">
+  <header class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title">
+      <h2>Overview proyek</h2>
+      <div class="ornament-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="chapter-icon"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fde7c2"/><rect x="30" y="34" width="60" height="58" rx="6" fill="#fff" stroke="#1b2a4a" stroke-width="3"/><rect x="46" y="28" width="28" height="12" rx="4" fill="#1b2a4a"/><line x1="40" y1="56" x2="80" y2="56" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="68" x2="72" y2="68" stroke="#9aa3b0" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="80" x2="66" y2="80" stroke="#9aa3b0" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="84" r="14" fill="#d97706" stroke="#1b2a4a" stroke-width="3"/><path d="M80 84 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+  </header>
+  <p class="lead">Repair Management System (RMS) adalah aplikasi pelaporan dan perbaikan kerusakan aset. Bagian yang menjadi tanggung jawab saya adalah use case <b>Mengelola Kebijakan SLA (FR-26)</b> dengan aktor <b>Pimpinan (Kepala Unit Sarpras)</b>, mencakup Tambah, Lihat, Ubah, dan Hapus SLA.</p>
+<div class="question"><span class="q-label">Soal</span><p>1. Give an overview (aka BRIEF) regarding the project as a whole and the part of the project that is part of your responsibility (use case or use case description).</p></div>
+<p>Hasil pengerjaan adalah aplikasi yang berjalan: halaman login dan dashboard Manajemen SLA, REST API Express.js, dan database MySQL. Ringkasan use case description untuk sub-fungsi utama, <b>Tambah SLA (FR-26.1)</b>:</p>
+<table class="kv">
+  <thead><tr><th>Elemen</th><th>Isi</th></tr></thead>
+  <tbody>
+    <tr><td>Aktor</td><td>Pimpinan (Kepala Unit Sarpras)</td></tr>
+    <tr><td>Prakondisi</td><td>Pimpinan sudah login dan memiliki hak akses <i>create</i> pada modul <code>sla</code></td></tr>
+    <tr><td>Alur utama</td><td><ol style="margin:0;padding-left:4.5mm">
+      <li>Pimpinan memilih menu Manajemen SLA.</li><li>Sistem memeriksa hak akses dan menampilkan daftar SLA.</li>
+      <li>Pimpinan memilih Tambah SLA.</li><li>Sistem membuat kode SLA unik.</li>
+      <li>Pimpinan mengisi kategori, prioritas, target respons, target penyelesaian, dan keterangan.</li>
+      <li>Pimpinan menekan Simpan.</li><li>Sistem memvalidasi lalu menyimpan data.</li><li>Sistem menampilkan notifikasi berhasil.</li></ol></td></tr>
+    <tr><td>Alur alternatif</td><td><ul style="margin:0;padding-left:4.5mm">
+      <li>Tidak punya hak akses: tampil pesan akses ditolak.</li>
+      <li>Kode sudah dipakai: sistem membuat ulang kode (maks. 3 kali); bila gagal tampil pesan gagal.</li>
+      <li>Batal saat form sudah diisi: sistem menanyakan "Lanjutkan pengisian?".</li>
+      <li>Data tidak valid: kembali ke form dengan pesan per field.</li>
+      <li>Penyimpanan gagal: notifikasi gagal, data tidak disimpan.</li></ul></td></tr>
+    <tr><td>Pascakondisi</td><td>Satu SLA baru tersimpan dengan kode unik untuk satu kombinasi kategori + prioritas</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s1a">1a. Pembagian tugas</h3>
+<div class="question"><span class="q-label">Soal</span><p>a. Show the division of tasks/work of each group member. Explain the part you are working on.</p></div>
+<p>Proyek RMS dikerjakan oleh lima anggota. Pembagiannya mengikuti aktor: setiap anggota memegang kelompok use case milik satu aktor utama, dari pelaporan oleh Pelapor sampai pengelolaan sistem oleh Administrator. Use case bertanda <b>*</b> adalah use case tambahan di luar daftar awal.</p>
+<table class="team">
+  <thead><tr><th>No</th><th>Anggota</th><th>Use case yang dikerjakan</th><th>Aktor utama</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Haidar Zamzam</td><td><span class="uc"><code>FR-01</code> Pelaporan Perbaikan (input, lihat, ubah, hapus)</span><span class="uc"><code>FR-02</code> Notifikasi Sukses Pelaporan (nomor tiket)</span><span class="uc"><code>FR-03</code> Riwayat Pelaporan</span><span class="uc"><code>FR-04</code> Form Rating/Feedback</span><span class="uc"><code>FR-05</code> Notifikasi Rating/Feedback</span></td><td>Pelapor</td></tr>
+    <tr><td>2</td><td>Nurul Fadilah</td><td><span class="uc star"><code>FR-T-AS-01</code> Master Data Kategori Aset</span><span class="uc"><code>FR-06</code> Pengelolaan Data Aset</span><span class="uc"><code>FR-07</code> Pengelolaan Kondisi Aset</span><span class="uc"><code>FR-08</code> Pengelolaan Status Aset</span><span class="uc"><code>FR-09</code> Daftar Laporan Masuk</span><span class="uc star"><code>FR-T-AS-02</code> Pengaturan Kapasitas Teknisi</span><span class="uc"><code>FR-10</code> Penetapan Teknisi</span><span class="uc"><code>FR-11</code> Monitoring Perbaikan</span></td><td>Admin Sarpras</td></tr>
+    <tr><td>3</td><td>Rofiq Azhari</td><td><span class="uc"><code>FR-12</code> Melihat Daftar Tugas</span><span class="uc"><code>FR-13</code> Melihat Detail Tugas</span><span class="uc"><code>FR-13b</code> Update Status Proses</span><span class="uc"><code>FR-14</code> Menginput Hasil Perbaikan (unggah foto)</span><span class="uc"><code>FR-15</code> Finishing Hasil Perbaikan (notifikasi)</span><span class="uc"><code>FR-16</code> Melihat Laporan Perbaikan</span></td><td>Teknisi</td></tr>
+    <tr class="me"><td>4</td><td><b>Saad Ahyat Hasan</b><span class="sub-id">6026261023</span></td><td><span class="uc"><code>FR-17</code> Laporan Perbaikan</span><span class="uc"><code>FR-18</code> Dashboard Perbaikan</span><span class="uc"><code>FR-19</code> Laporan Performa Teknisi</span><span class="uc"><code>FR-20</code> Laporan Anggaran Perbaikan</span><span class="uc"><code>FR-21</code> Laporan Tren Kerusakan</span><span class="uc star focus"><code>FR-26</code> <b>Mengelola Kebijakan SLA</b> <em>fokus dokumen</em></span><span class="uc star"><code>FR-27</code> Mengelola Anggaran Perbaikan</span><span class="uc star"><code>FR-28</code> Menyetujui Pengadaan Barang</span></td><td>Pimpinan</td></tr>
+    <tr><td>5</td><td>Khoirina Wulan</td><td><span class="uc"><code>FR-22</code> Manajemen User</span><span class="uc"><code>FR-23</code> Manajemen Lokasi</span><span class="uc"><code>FR-24</code> Manajemen Kategori</span><span class="uc star"><code>FR-25</code> Audit Trail (Log)</span></td><td>Administrator</td></tr>
+  </tbody>
+</table>
+
+<h4>Bagian yang menjadi fokus dokumen ini</h4>
+<p>Saya memegang delapan use case dengan aktor Pimpinan. Lima di antaranya (FR-17 sampai FR-21) adalah laporan dan dashboard yang hanya membaca data (R). Tiga sisanya adalah pengelolaan data: FR-26, FR-27, dan FR-28.</p>
+<p>Dokumen final project ini <b>hanya membahas FR-26 Mengelola Kebijakan SLA</b>, dengan hak akses penuh C, R, U, D untuk Pimpinan. Use case ini dipilih karena:</p>
+<ul>
+  <li><b>Paling banyak melibatkan service lain.</b> Satu proses Tambah SLA memanggil lima service: cek hak akses, validasi, pembuatan kode unik, cek kode, dan penyimpanan. Karena itu FR-26 paling cocok untuk menunjukkan orkestrasi SOA (soal 2e).</li>
+  <li><b>Terhubung dengan modul anggota lain.</b> Setiap SLA ditetapkan per kategori aset (data master modul Nurul Fadilah). Setiap laporan perbaikan (modul Haidar Zamzam) merujuk satu SLA, sehingga SLA yang sudah dipakai laporan tidak boleh dihapus.</li>
+  <li><b>Menjadi dasar laporan Pimpinan.</b> Target respons dan penyelesaian di SLA adalah ukuran yang nantinya dipakai oleh laporan performa dan dashboard (FR-18, FR-19).</li>
+</ul>
+<table>
+  <thead><tr><th>Sub-fungsi FR-26</th><th style="white-space:nowrap">Hak akses</th><th>Endpoint</th><th>Dibahas di</th></tr></thead>
+  <tbody>
+    <tr><td>FR-26.1 Tambah SLA</td><td>C</td><td><code>POST /sla-management-process</code></td><td>2e, 3a (service yang didemokan di video), 3b</td></tr>
+    <tr><td>FR-26.2 Lihat SLA</td><td>R</td><td><code>GET /slas</code>, <code>GET /slas/:slaId</code></td><td>2b, 3b</td></tr>
+    <tr><td>FR-26.3 Ubah SLA</td><td>U</td><td><code>PUT /sla-management-process/:slaId</code></td><td>2b, 2e, 3a-iii</td></tr>
+    <tr><td>FR-26.4 Hapus SLA</td><td>D</td><td><code>DELETE /sla-management-process/:slaId</code></td><td>2e, 3a-iii, 3b</td></tr>
+  </tbody>
+</table>
+<p>Untuk FR-26, saya mengerjakan semuanya: use case dan flowchart, desain service SOA, REST API Express.js, skema database MySQL, frontend Nuxt, dan pengujian dengan Postman. Use case Pimpinan lainnya (FR-17 sampai FR-21, FR-27, FR-28) tidak dibahas di dokumen ini.</p>
+
+<h3 id="s1b" class="new-page">1b. Latar belakang, masalah, dan tujuan</h3>
+<div class="question"><span class="q-label">Soal</span><p>b. Explain the background of this project, the problems that need to be resolved, objectives, etc. The results of previous work or assignments can be attached at the end of this report.</p></div>
+<p>Unit Sarpras menerima laporan kerusakan aset seperti proyektor, kursi, instalasi listrik, dan sanitasi. Tanpa kebijakan SLA tertulis, tidak ada batas waktu yang jelas kapan sebuah laporan harus direspons dan diselesaikan, sehingga kinerja perbaikan tidak dapat diukur.</p>
+<p><b>Masalah yang diselesaikan modul ini:</b></p>
+<ul>
+  <li>Target respons dan penyelesaian belum terdokumentasi per kategori aset dan tingkat prioritas.</li>
+  <li>Kebijakan SLA hanya boleh diubah oleh pihak berwenang (Pimpinan), bukan teknisi atau pelapor.</li>
+  <li>SLA yang sudah dipakai oleh laporan kerusakan tidak boleh hilang, agar riwayat laporan tetap konsisten.</li>
+</ul>
+<p><b>Tujuan modul:</b></p>
+<ul>
+  <li>Pimpinan dapat menambah, melihat, mengubah, dan menghapus SLA melalui satu dashboard.</li>
+  <li>Setiap kombinasi kategori + prioritas hanya memiliki satu SLA, dengan kode unik otomatis (<code>SLA-0001</code>, <code>SLA-0002</code>, ...).</li>
+  <li>Setiap perubahan divalidasi dan dibatasi hak akses, dan penghapusan ditolak bila SLA masih dipakai laporan.</li>
+</ul>
+<p>Hasil tugas sebelumnya (daftar endpoint API dan flowchart proses bisnis FR-26) dilampirkan di bagian 4.</p>
+
+<h3 id="s1c" class="new-page">1c. Pemetaan kebutuhan ke use case</h3>
+<div class="question"><span class="q-label">Soal</span><p>c. Show the mapping from requirements to use cases for which you are responsible.</p></div>
+<table>
+  <thead><tr><th>Kebutuhan</th><th>Use case</th><th>Aktor</th><th>Service yang terlibat</th><th>Endpoint utama</th></tr></thead>
+  <tbody>
+    <tr><td>FR-26 Mengelola kebijakan SLA</td><td>Mengelola Kebijakan SLA (menu, cek hak akses, daftar SLA)</td><td>Pimpinan</td><td>AuthorizationService, SLAService</td><td><code>GET /access-rights/:userId</code>, <code>GET /slas</code></td></tr>
+    <tr><td>FR-26.1 Tambah SLA</td><td>Tambah SLA</td><td>Pimpinan</td><td>ManageSLAService, CodeGeneratorService, SLAService, ValidateSLAService, AuthorizationService</td><td><code>POST /sla-management-process</code></td></tr>
+    <tr><td>FR-26.2 Lihat SLA</td><td>Lihat Detail SLA</td><td>Pimpinan</td><td>SLAService</td><td><code>GET /slas/:slaId</code></td></tr>
+    <tr><td>FR-26.3 Ubah SLA</td><td>Ubah SLA</td><td>Pimpinan</td><td>ManageSLAService, ValidateSLAService, SLAService, AuthorizationService</td><td><code>PUT /sla-management-process/:slaId</code></td></tr>
+    <tr><td>FR-26.4 Hapus SLA</td><td>Hapus SLA</td><td>Pimpinan</td><td>ManageSLAService, RepairReportService, SLAService, AuthorizationService</td><td><code>DELETE /sla-management-process/:slaId</code></td></tr>
+    <tr><td>Pendukung: login</td><td>Login</td><td>Semua pengguna</td><td>AuthService</td><td><code>POST /auth/login</code></td></tr>
+  </tbody>
+</table>
+</section>
+
+
+<section class="chapter" id="s2">
+  <header class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title">
+      <h2>Arsitektur SOA</h2>
+      <div class="ornament-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="chapter-icon"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fde7c2"/><path d="M60 66 L92 82 L60 98 L28 82 Z" fill="#e3eafc" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M60 48 L92 64 L60 80 L28 64 Z" fill="#fff" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M60 30 L92 46 L60 62 L28 46 Z" fill="#d97706" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  </header>
+  <p class="lead">Arsitektur memakai lima layer. Klien hanya berbicara dengan REST API, dan proses bisnis FR-26 diatur oleh satu service orkestrasi, ManageSLAService, yang memanggil service di bawahnya.</p>
+<div class="question"><span class="q-label">Soal</span><p>2. Based on your own use case description, develop an architecture for SOA.</p></div>
+
+<h3 id="s2a" class="new-page">2a. Arsitektur akhir dan fungsi setiap layer</h3>
+<div class="question"><span class="q-label">Soal</span><p>a. Show and explain the final architecture of the SOA you designed. What is the function of each layer? Are the services on the right layer?</p></div>
+<figure><svg viewBox="0 0 760 828" role="img" aria-label="Arsitektur SOA" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', sans-serif"><defs><marker id="soa-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b0"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" fill="#1f2937">Klien memanggil REST API; ManageSLAService mengatur alur FR-26</text><rect x="24" y="52" width="712" height="104" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="40" y="74" font-size="11.5" font-weight="600" fill="#5b6472">Layer presentasi</text><rect x="40" y="84" width="680" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="56" y="108" font-size="13" font-weight="600" fill="#1f2937">Nuxt 4 + shadcn-vue</text><text x="56" y="126" font-size="11.5" fill="#5b6472">Halaman Login dan Dashboard Manajemen SLA; useApi mengirim token JWT</text><rect x="24" y="180" width="712" height="104" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="40" y="202" font-size="11.5" font-weight="600" fill="#5b6472">Layer REST API</text><rect x="40" y="212" width="680" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="56" y="236" font-size="13" font-weight="600" fill="#1f2937">Express.js 5 · /api/v1</text><text x="56" y="254" font-size="11.5" fill="#5b6472">router → authenticate (401) → requireAccess (403) → controller → errorHandler</text><rect x="24" y="308" width="712" height="104" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="40" y="330" font-size="11.5" font-weight="600" fill="#5b6472">Layer orkestrasi (task service)</text><rect x="40" y="340" width="680" height="56" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="56" y="364" font-size="13" font-weight="600" fill="#1f2937">ManageSLAService</text><text x="56" y="382" font-size="11.5" fill="#1f2937">Alur FR-26: Tambah, Ubah, dan Hapus SLA; satu-satunya service yang memanggil service lain</text><rect x="24" y="436" width="336" height="240" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="40" y="458" font-size="11.5" font-weight="600" fill="#5b6472">Layer entitas (entity service)</text><rect x="40" y="468" width="304" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="56" y="492" font-size="13" font-weight="600" fill="#1f2937">SLAService</text><text x="56" y="510" font-size="11.5" fill="#5b6472">Baca, tambah, ubah, hapus tabel slas; cek kode</text><rect x="40" y="536" width="304" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="56" y="560" font-size="13" font-weight="600" fill="#1f2937">RepairReportService</text><text x="56" y="578" font-size="11.5" fill="#5b6472">Laporan per SLA untuk cek relasi</text><rect x="376" y="436" width="360" height="240" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="392" y="458" font-size="11.5" font-weight="600" fill="#5b6472">Layer utilitas (utility service)</text><rect x="392" y="468" width="328" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="408" y="492" font-size="13" font-weight="600" fill="#1f2937">ValidateSLAService</text><text x="408" y="510" font-size="11.5" fill="#5b6472">Aturan data SLA, error per field</text><rect x="392" y="536" width="328" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="408" y="560" font-size="13" font-weight="600" fill="#1f2937">CodeGeneratorService</text><text x="408" y="578" font-size="11.5" fill="#5b6472">Kode berurutan SLA-0001 dalam transaksi</text><rect x="392" y="604" width="328" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="408" y="628" font-size="13" font-weight="600" fill="#1f2937">AuthorizationService</text><text x="408" y="646" font-size="11.5" fill="#5b6472">Hak akses role per modul</text><rect x="24" y="700" width="712" height="104" rx="8" fill="#f2f4f7" stroke="none" stroke-width="1.25"/><text x="40" y="722" font-size="11.5" font-weight="600" fill="#5b6472">Layer data</text><rect x="40" y="732" width="680" height="56" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="56" y="756" font-size="13" font-weight="600" fill="#1f2937">MySQL 8 · rms_db</text><text x="56" y="774" font-size="11.5" fill="#5b6472">10 tabel; UNIQUE kode dan kategori + prioritas, CHECK target, FK ON DELETE RESTRICT</text><path d="M380 140V212" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><path d="M380 268V340" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><path d="M192 396V436" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><path d="M556 396V436" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><path d="M192 676V732" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><path d="M556 676V732" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#soa-a)"/><text x="392" y="174" font-size="11.5" fill="#5b6472">HTTP/JSON + token JWT</text><text x="568" y="696" font-size="11.5" fill="#5b6472">query lewat pool mysql2</text></svg><figcaption><b>Gambar 1.</b> Arsitektur SOA · 5 layer, 6 service</figcaption></figure>
+<p>Selain lewat ManageSLAService, klien juga memanggil SLAService langsung untuk daftar dan detail SLA, serta CodeGeneratorService dan ValidateSLAService untuk membuat kode dan memeriksa form sebelum disimpan.</p>
+<table>
+  <thead><tr><th>Layer</th><th>Fungsi</th><th>Service / komponen</th></tr></thead>
+  <tbody>
+    <tr><td>Presentasi</td><td>Antarmuka pengguna; memanggil API lewat HTTP/JSON dengan token JWT</td><td>Nuxt 4 + shadcn-vue (halaman Login, Dashboard Manajemen SLA)</td></tr>
+    <tr><td>Orkestrasi (task service)</td><td>Menjalankan alur bisnis FR-26 secara berurutan dan menggabungkan hasil beberapa service</td><td>ManageSLAService</td></tr>
+    <tr><td>Entitas (entity service)</td><td>Operasi data pada satu entitas bisnis, tanpa logika proses</td><td>SLAService (tabel <code>slas</code>), RepairReportService (tabel <code>repair_reports</code>)</td></tr>
+    <tr><td>Utilitas (utility service)</td><td>Fungsi pendukung yang dipakai ulang lintas modul dan tidak terikat satu proses</td><td>ValidateSLAService, CodeGeneratorService, AuthorizationService</td></tr>
+    <tr><td>Data</td><td>Penyimpanan permanen dan integritas relasi</td><td>MySQL 8 (<code>rms_db</code>)</td></tr>
+  </tbody>
+</table>
+<p><b>Penempatan service sudah sesuai layernya:</b></p>
+<ul>
+  <li><b>ManageSLAService</b> berada di layer orkestrasi karena ia satu-satunya service yang mengetahui urutan langkah flowchart (cek akses → kode → validasi → simpan, atau cek relasi → hapus). Ia tidak menulis SQL sendiri.</li>
+  <li><b>SLAService</b> dan <b>RepairReportService</b> berada di layer entitas karena masing-masing hanya membaca atau menulis satu tabel dan tidak memanggil service lain.</li>
+  <li><b>ValidateSLAService</b>, <b>CodeGeneratorService</b>, dan <b>AuthorizationService</b> berada di layer utilitas karena dipakai lebih dari satu pemanggil. AuthorizationService dipakai oleh ManageSLAService sekaligus middleware <code>requireAccess</code>, dan ValidateSLAService dipakai oleh ManageSLAService sekaligus endpoint <code>POST /slas</code>.</li>
+  <li>Catatan: ValidateSLAService memeriksa aturan khusus SLA (kombinasi kategori + prioritas unik), sehingga bisa juga dipandang sebagai task service non-orkestrasi. Ia tetap diletakkan di utilitas karena bersifat stateless dan dipanggil ulang dari beberapa tempat.</li>
+</ul>
+
+<h3 id="s2b" class="new-page">2b. Daftar service dan cara mengaksesnya</h3>
+<div class="question"><span class="q-label">Soal</span><p>b. Show in tabular form the services to be created and how to access the services provided. Explain how to get the parameters sent to these services.</p></div>
+<p>Semua endpoint berprefix <code>http://localhost:4000/api/v1</code> dan, kecuali login, wajib membawa header <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+<table class="compact">
+  <thead><tr><th>No</th><th>Service</th><th>Method</th><th>Path</th><th>Description</th><th>Input Parameters</th><th>Return Values</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>ManageSLAService</td><td>POST</td><td><code>/sla-management-process</code></td><td>Tambah SLA (orkestrasi)</td><td>Body: <code>code</code> (opsional), <code>categoryId</code>, <code>priorityId</code>, <code>responseTargetHours</code>, <code>resolutionTargetHours</code>, <code>description</code></td><td>201 <code>{id, code, sla}</code>; 401, 403, 409, 422, 500</td></tr>
+    <tr><td>2</td><td>ManageSLAService</td><td>PUT</td><td><code>/sla-management-process/:slaId</code></td><td>Ubah SLA (orkestrasi, partial update)</td><td>Path: <code>slaId</code>; Body: field SLA yang diubah</td><td>200 SLA terbaru; 401, 403, 404, 422, 500</td></tr>
+    <tr><td>3</td><td>ManageSLAService</td><td>DELETE</td><td><code>/sla-management-process/:slaId</code></td><td>Hapus SLA setelah cek relasi</td><td>Path: <code>slaId</code></td><td>200 <code>{id, code, deleted}</code>; 401, 403, 404, 409, 500</td></tr>
+    <tr><td>4</td><td>ValidateSLAService</td><td>POST</td><td><code>/sla-validation</code></td><td>Validasi data SLA tanpa menyimpan</td><td>Body: data SLA, <code>slaId</code> (opsional, saat ubah)</td><td>200 <code>{valid: true}</code>; 422 <code>{valid: false, errors}</code></td></tr>
+    <tr><td>5</td><td>SLAService</td><td>GET</td><td><code>/slas</code></td><td>Daftar SLA dengan pencarian dan paginasi</td><td>Query: <code>keyword</code>, <code>categoryId</code>, <code>priorityId</code>, <code>page</code>, <code>limit</code></td><td>200 daftar SLA + <code>meta {page, limit, total, totalPages}</code></td></tr>
+    <tr><td>6</td><td>SLAService</td><td>GET</td><td><code>/slas/:slaId</code></td><td>Detail satu SLA</td><td>Path: <code>slaId</code></td><td>200 detail SLA + <code>reportCount</code>; 404</td></tr>
+    <tr><td>7</td><td>SLAService</td><td>GET</td><td><code>/slas/codes/:code</code></td><td>Cek apakah kode sudah dipakai</td><td>Path: <code>code</code></td><td>200 <code>{code, exists}</code></td></tr>
+    <tr><td>8</td><td>SLAService</td><td>POST</td><td><code>/slas</code></td><td>Simpan SLA yang sudah tervalidasi</td><td>Body: <code>code</code> + data SLA</td><td>201 SLA; 409, 422, 500</td></tr>
+    <tr><td>9</td><td>SLAService</td><td>PUT</td><td><code>/slas/:slaId</code></td><td>Ubah SLA yang sudah tervalidasi</td><td>Path: <code>slaId</code>; Body: data SLA</td><td>200 SLA; 404, 422, 500</td></tr>
+    <tr><td>10</td><td>SLAService</td><td>DELETE</td><td><code>/slas/:slaId</code></td><td>Hapus SLA</td><td>Path: <code>slaId</code></td><td>204 tanpa body; 404, 500</td></tr>
+    <tr><td>11</td><td>RepairReportService</td><td>GET</td><td><code>/repair-reports?slaId=</code></td><td>Laporan kerusakan yang memakai SLA</td><td>Query: <code>slaId</code></td><td>200 <code>{slaId, total, items}</code></td></tr>
+    <tr><td>12</td><td>CodeGeneratorService</td><td>POST</td><td><code>/codes</code></td><td>Membuat kode berurutan</td><td>Body: <code>entity</code> (<code>SLA</code>, <code>RPT</code>, <code>AST</code>)</td><td>200 <code>{entity, code}</code>; 422, 500</td></tr>
+    <tr><td>13</td><td>AuthorizationService</td><td>GET</td><td><code>/access-rights/:userId?module=sla</code></td><td>Hak akses pengguna pada modul</td><td>Path: <code>userId</code>; Query: <code>module</code></td><td>200 <code>{allowed, role, permissions}</code>; 403, 404</td></tr>
+    <tr><td>–</td><td>AuthService</td><td>POST</td><td><code>/auth/login</code></td><td>Login dan mendapatkan JWT</td><td>Body: <code>email</code>, <code>password</code></td><td>200 <code>{token, user}</code>; 401, 403, 422</td></tr>
+    <tr><td>–</td><td>AuthService</td><td>GET</td><td><code>/auth/me</code></td><td>Profil dan hak akses SLA</td><td>Header: token</td><td>200 profil + <code>permissions.sla</code>; 401</td></tr>
+    <tr><td>–</td><td>Lookup</td><td>GET</td><td><code>/lookups/sla-options</code></td><td>Data dropdown form</td><td>–</td><td>200 <code>{categories, priorities}</code></td></tr>
+  </tbody>
+</table>
+<p><b>Cara parameter diambil di Express:</b></p>
+<ul>
+  <li><b>Path parameter</b> (<code>:slaId</code>, <code>:code</code>, <code>:userId</code>) dibaca dari <code>req.params</code>, lalu diubah menjadi angka positif oleh helper <code>parseId</code>. ID yang tidak valid langsung dijawab 404.</li>
+  <li><b>Query parameter</b> (<code>keyword</code>, <code>page</code>, <code>slaId</code>, <code>module</code>) dibaca dari <code>req.query</code>.</li>
+  <li><b>Body JSON</b> dibaca dari <code>req.body</code> setelah melewati <code>express.json()</code> (batas 1 MB). JSON yang rusak dijawab 400.</li>
+  <li><b>Identitas pengguna</b> tidak dikirim di body. Middleware <code>authenticate</code> membaca token dari header <code>Authorization</code>, memverifikasinya, lalu menaruh <code>id</code>, <code>role</code>, dan <code>name</code> di <code>req.user</code>.</li>
+</ul>
+
+<h3 id="s2c">2c. Implementasi service dengan Node.js dan database</h3>
+<div class="question"><span class="q-label">Soal</span><p>c. Show and explain how to implement the services related to Node.js, database, other components, etc. Give a picture/figure to show the relationship.</p></div>
+<p>Setiap request melewati rantai yang sama: route, middleware, controller, service, lalu pool koneksi <code>mysql2</code> ke MySQL. Controller hanya menerjemahkan HTTP, sedangkan aturan bisnis ada di service.</p>
+<p>Kode dibagi ke dua repositori: <span class="repo api">API</span> <code>repair-management-system-api</code> (backend Express.js, skema database, dan koleksi Postman) dan <span class="repo web">Web</span> <code>repair-management-system</code> (frontend Nuxt). Path file di laporan ini ditulis relatif terhadap root repo masing-masing.</p>
+<figure><svg viewBox="0 0 760 752" role="img" aria-label="Alur satu request" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', sans-serif"><defs><marker id="impl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b0"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" fill="#1f2937">Setiap request melewati rantai yang sama dan kembali sebagai JSON</text><rect x="24" y="56" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="80" font-size="13" font-weight="600" fill="#1f2937">Nuxt 4 di browser</text><text x="40" y="98" font-size="11.5" fill="#5b6472">Web · app/composables/useApi.ts</text><text x="40" y="114" font-size="11.5" fill="#5b6472">$fetch + header Authorization; toApiError() untuk status 4xx/5xx</text><path d="M292 128V156" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="156" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="180" font-size="13" font-weight="600" fill="#1f2937">Aplikasi Express</text><text x="40" y="198" font-size="11.5" fill="#5b6472">API · src/app.js, src/routes/index.js</text><text x="40" y="214" font-size="11.5" fill="#5b6472">cors, express.json (maks. 1 MB), routing /api/v1</text><path d="M292 228V256" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="256" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="280" font-size="13" font-weight="600" fill="#1f2937">Middleware</text><text x="40" y="298" font-size="11.5" fill="#5b6472">API · src/middlewares/</text><text x="40" y="314" font-size="11.5" fill="#5b6472">authenticate: verifikasi JWT, isi req.user (401); requireAccess (403)</text><path d="M292 328V356" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="356" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="380" font-size="13" font-weight="600" fill="#1f2937">Controller</text><text x="40" y="398" font-size="11.5" fill="#5b6472">API · src/controllers/</text><text x="40" y="414" font-size="11.5" fill="#5b6472">Baca req.params, req.query, req.body; kirim status code + JSON</text><path d="M292 428V456" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="456" width="536" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="480" font-size="13" font-weight="600" fill="#1f2937">Service</text><text x="40" y="498" font-size="11.5" fill="#1f2937">API · src/services/ (satu file per service)</text><text x="40" y="514" font-size="11.5" fill="#1f2937">Aturan bisnis dan orkestrasi; melempar AppError bila gagal</text><path d="M292 528V556" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="556" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="580" font-size="13" font-weight="600" fill="#1f2937">Akses database</text><text x="40" y="598" font-size="11.5" fill="#5b6472">API · src/config/db.js</text><text x="40" y="614" font-size="11.5" fill="#5b6472">Pool mysql2/promise (10 koneksi), query berparameter, withTransaction</text><path d="M292 628V656" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#impl-a)"/><rect x="24" y="656" width="536" height="72" rx="8" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="40" y="680" font-size="13" font-weight="600" fill="#1f2937">MySQL 8</text><text x="40" y="698" font-size="11.5" fill="#5b6472">API · database/schema.sql, database/seed.sql</text><text x="40" y="714" font-size="11.5" fill="#5b6472">Database rms_db, 10 tabel dengan UNIQUE, CHECK, dan foreign key</text><path d="M560 692H596V92H560" fill="none" stroke="#9aa3b0" stroke-width="1.25" stroke-dasharray="4 4" marker-end="url(#impl-a)"/><text x="608" y="96" font-size="11.5" fill="#5b6472">JSON + status code</text><text x="608" y="396" font-size="11.5" fill="#5b6472">ok() / errorHandler</text><text x="608" y="488" font-size="11.5" fill="#5b6472">sukses: data</text><text x="608" y="504" font-size="11.5" fill="#5b6472">gagal: AppError</text><text x="608" y="696" font-size="11.5" fill="#5b6472">baris hasil query</text></svg><figcaption><b>Gambar 2.</b> Alur satu request · 7 komponen. Garis putus-putus adalah jalur jawaban: hasil query naik ke service, lalu controller (berhasil) atau errorHandler (gagal) mengirim JSON beserta status code.</figcaption></figure>
+<table class="new-page comp">
+  <thead><tr><th>Komponen</th><th>Repo · lokasi</th><th>Peran</th></tr></thead>
+  <tbody>
+    <tr><td>Router</td><td><span class="repo api">API</span> <code>src/routes/index.js</code></td><td>Memetakan 13 endpoint + auth ke controller dan memasang middleware</td></tr>
+    <tr><td>Middleware</td><td><span class="repo api">API</span> <code>src/middlewares/</code></td><td><code>authenticate</code> (JWT, 401), <code>requireAccess</code> (hak akses, 403), <code>errorHandler</code> (format error)</td></tr>
+    <tr><td>Controller</td><td><span class="repo api">API</span> <code>src/controllers/</code></td><td>Membaca <code>req.params/query/body</code>, memanggil service, mengirim status code dan JSON</td></tr>
+    <tr><td>Service</td><td><span class="repo api">API</span> <code>src/services/</code></td><td>Satu file per service: <code>manageSlaService.js</code>, <code>slaService.js</code>, <code>validateSlaService.js</code>, <code>repairReportService.js</code>, <code>codeGeneratorService.js</code>, <code>authorizationService.js</code>, <code>authService.js</code></td></tr>
+    <tr><td>Akses database</td><td><span class="repo api">API</span> <code>src/config/db.js</code></td><td>Pool <code>mysql2/promise</code> (10 koneksi), helper <code>withTransaction</code></td></tr>
+    <tr><td>Database</td><td><span class="repo api">API</span> <code>database/schema.sql</code>, <code>seed.sql</code></td><td>10 tabel: <code>roles</code>, <code>users</code>, <code>modules</code>, <code>access_rights</code>, <code>categories</code>, <code>priorities</code>, <code>code_sequences</code>, <code>slas</code>, <code>assets</code>, <code>repair_reports</code></td></tr>
+    <tr><td>Klien web</td><td><span class="repo web">Web</span> <code>app/</code></td><td>Nuxt 4 + shadcn-vue; composable <code>useApi</code> (fetch + token) dan <code>useAuth</code> (login/logout)</td></tr>
+  </tbody>
+</table>
+<p><b>Beberapa keputusan implementasi:</b></p>
+<ul>
+  <li><b>Kode unik aman dari race condition.</b> CodeGeneratorService menaikkan nomor di tabel <code>code_sequences</code> di dalam transaksi dengan <code>SELECT ... FOR UPDATE</code>.</li>
+  <li><b>Integritas dijaga di dua lapis.</b> Aturan bisnis dicek di service, lalu database mengunci ulang dengan <code>UNIQUE (category_id, priority_id)</code>, <code>UNIQUE (code)</code>, <code>CHECK (resolution_target_hours &gt;= response_target_hours)</code>, dan foreign key <code>repair_reports.sla_id ... ON DELETE RESTRICT</code>.</li>
+  <li><b>Query aman dari SQL injection.</b> Semua nilai dari pengguna dikirim sebagai placeholder (<code>?</code> atau <code>:nama</code>), tidak pernah digabung ke string SQL.</li>
+  <li><b>Password disimpan sebagai hash bcrypt</b>, dan token JWT berlaku 8 jam.</li>
+</ul>
+
+<h3 id="s2d">2d. Pengelolaan parameter input, nilai kembali, dan komunikasi ke client</h3>
+<div class="question"><span class="q-label">Soal</span><p>d. How do you manage input parameters and return values? Also, explain how to communicate with the client-side if a SUCCESS/FAIL scenario occurs.</p></div>
+<p>Parameter input dinormalisasi dan divalidasi di satu tempat, dan semua jawaban API memakai format JSON yang sama. Dengan begitu frontend cukup membaca <code>success</code>, <code>message</code>, <code>data</code>, dan <code>errors</code>.</p>
+<p><b>Pengelolaan input:</b></p>
+<ol>
+  <li><code>ValidateSLAService.normalize()</code> mengubah input menjadi bentuk standar: ID dan jam menjadi angka, kode menjadi huruf besar, keterangan di-trim.</li>
+  <li><code>validate()</code> memeriksa setiap field dan mengumpulkan <b>semua</b> kesalahan sekaligus, bukan berhenti di kesalahan pertama.</li>
+  <li>Pada ubah SLA, ManageSLAService menggabungkan data lama dengan field yang dikirim (partial update) dan membuang <code>code</code> agar kode tidak bisa diubah.</li>
+</ol>
+<table>
+  <thead><tr><th>Aturan validasi</th><th>Pesan bila gagal</th></tr></thead>
+  <tbody>
+    <tr><td><code>categoryId</code> wajib dan ada di tabel <code>categories</code></td><td>Kategori wajib dipilih / tidak ditemukan</td></tr>
+    <tr><td><code>priorityId</code> wajib dan ada di tabel <code>priorities</code></td><td>Prioritas wajib dipilih / tidak ditemukan</td></tr>
+    <tr><td><code>responseTargetHours</code> bilangan bulat 1–8760</td><td>Target respons harus bilangan bulat 1-8760 jam</td></tr>
+    <tr><td><code>resolutionTargetHours</code> bilangan bulat 1–8760 dan ≥ target respons</td><td>Target penyelesaian tidak boleh lebih kecil dari target respons</td></tr>
+    <tr><td><code>description</code> maksimal 1000 karakter</td><td>Keterangan maksimal 1000 karakter</td></tr>
+    <tr><td><code>code</code> berformat <code>SLA-dddd</code></td><td>Format kode SLA tidak valid</td></tr>
+    <tr><td>Kombinasi kategori + prioritas belum dipakai SLA lain</td><td>Kombinasi ini sudah diatur pada SLA-xxxx</td></tr>
+  </tbody>
+</table>
+<p><b>Format nilai kembali</b>, berhasil dan gagal:</p>
+<pre><code>{ "success": true, "message": "Data SLA berhasil disimpan",
+  "data": { "id": 5, "code": "SLA-0005" } }
+
+{ "success": false, "message": "Data SLA tidak valid.",
+  "errors": { "resolutionTargetHours": "Target penyelesaian tidak boleh lebih kecil dari target respons." } }</code></pre>
+<p>Kegagalan dilempar sebagai <code>AppError</code> berisi status code (401, 403, 404, 409, 422). Middleware <code>errorHandler</code> mengubahnya menjadi JSON di atas. Error yang tidak terduga dijawab 500 tanpa membocorkan detail di mode production.</p>
+<table>
+  <thead><tr><th>Skenario</th><th>Status</th><th>Tampilan di aplikasi web</th></tr></thead>
+  <tbody>
+    <tr><td>Berhasil simpan / ubah / hapus</td><td>200, 201</td><td>Toast hijau, contoh "Data SLA SLA-0006 berhasil disimpan.", dialog ditutup, tabel dan total dimuat ulang</td></tr>
+    <tr><td>Data tidak valid</td><td>422</td><td>Form tetap terbuka, pesan merah di bawah setiap field yang salah, toast "Data belum valid"</td></tr>
+    <tr><td>Tidak punya hak akses</td><td>403</td><td>Kartu "Akses ditolak" menggantikan dashboard</td></tr>
+    <tr><td>Token kedaluwarsa / tidak ada</td><td>401</td><td>Token dihapus dan pengguna diarahkan ke halaman login</td></tr>
+    <tr><td>SLA masih dipakai laporan</td><td>409</td><td>Toast merah "Gagal menghapus SLA" beserta alasannya</td></tr>
+    <tr><td>Data tidak ditemukan / server error</td><td>404, 500</td><td>Toast merah berisi pesan dari server</td></tr>
+  </tbody>
+</table>
+<p>Penanganan ini dipusatkan di <span class="repo web">Web</span> <code>app/composables/useApi.ts</code>: hook <code>onResponseError</code> menangani 401 secara global, dan fungsi <code>toApiError()</code> menyeragamkan status, pesan, dan error per field.</p>
+
+<h3 id="s2e">2e. Flowchart orkestrasi dengan underlying service</h3>
+<div class="question"><span class="q-label">Soal</span><p>e. Show and explain the flowchart related to the orchestration with underlying services. Highlight the underlying services in the flowchart.</p></div>
+<p>ManageSLAService mengorkestrasi empat underlying service. Setiap langkah dapat menghentikan proses dengan status code yang berbeda, sehingga klien selalu tahu langkah mana yang gagal.</p>
+<figure><svg viewBox="0 0 760 640" role="img" aria-label="Orkestrasi Tambah dan Hapus SLA" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', sans-serif"><defs><marker id="orch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa3b0"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" fill="#1f2937">ManageSLAService menghentikan proses di langkah pertama yang gagal</text><text x="24" y="64" font-size="13" font-weight="600" fill="#1f2937">Tambah SLA (FR-26.1)</text><rect x="24" y="76" width="200" height="44" rx="22" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="124" y="94" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">POST</text><text x="124" y="110" font-size="11.5" text-anchor="middle" fill="#5b6472">/sla-management-process</text><rect x="24" y="144" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="168" font-size="13" font-weight="600" fill="#1f2937">AuthorizationService</text><text x="40" y="186" font-size="11.5" fill="#1f2937">verifyAccess</text><text x="40" y="202" font-size="11.5" fill="#1f2937">Punya izin create?</text><path d="M124 120V144" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M224 180H256" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="256" y="156" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="312" y="176" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">403</text><text x="312" y="194" font-size="11.5" text-anchor="middle" fill="#1f2937">Akses ditolak</text><rect x="24" y="240" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="264" font-size="13" font-weight="600" fill="#1f2937">ValidateSLAService</text><text x="40" y="282" font-size="11.5" fill="#1f2937">validate(data)</text><text x="40" y="298" font-size="11.5" fill="#1f2937">Semua field valid?</text><path d="M124 216V240" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M224 276H256" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="256" y="252" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="312" y="272" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">422</text><text x="312" y="290" font-size="11.5" text-anchor="middle" fill="#1f2937">Tidak valid</text><rect x="24" y="336" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="360" font-size="13" font-weight="600" fill="#1f2937">CodeGeneratorService</text><text x="40" y="378" font-size="11.5" fill="#1f2937">generate + codeExists</text><text x="40" y="394" font-size="11.5" fill="#1f2937">Kode unik dalam 3 kali?</text><path d="M124 312V336" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M224 372H256" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="256" y="348" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="312" y="368" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">409</text><text x="312" y="386" font-size="11.5" text-anchor="middle" fill="#1f2937">Gagal buat kode</text><rect x="24" y="432" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="456" font-size="13" font-weight="600" fill="#1f2937">SLAService</text><text x="40" y="474" font-size="11.5" fill="#1f2937">create(data)</text><text x="40" y="490" font-size="11.5" fill="#1f2937">Tersimpan tanpa bentrok?</text><path d="M124 408V432" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M224 468H256" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="256" y="444" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="312" y="464" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">409</text><text x="312" y="482" font-size="11.5" text-anchor="middle" fill="#1f2937">Data bentrok</text><path d="M124 504V528" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="24" y="528" width="200" height="32" rx="16" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="124" y="548" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1f2937">201 Created · id, code</text><text x="392" y="64" font-size="13" font-weight="600" fill="#1f2937">Hapus SLA (FR-26.4)</text><rect x="392" y="76" width="200" height="44" rx="22" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="492" y="94" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">DELETE</text><text x="492" y="110" font-size="11.5" text-anchor="middle" fill="#5b6472">/sla-management-process/:id</text><rect x="392" y="144" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="408" y="168" font-size="13" font-weight="600" fill="#1f2937">AuthorizationService</text><text x="408" y="186" font-size="11.5" fill="#1f2937">verifyAccess</text><text x="408" y="202" font-size="11.5" fill="#1f2937">Punya izin delete?</text><path d="M492 120V144" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M592 180H624" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="624" y="156" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="680" y="176" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">403</text><text x="680" y="194" font-size="11.5" text-anchor="middle" fill="#1f2937">Akses ditolak</text><rect x="392" y="240" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="408" y="264" font-size="13" font-weight="600" fill="#1f2937">SLAService</text><text x="408" y="282" font-size="11.5" fill="#1f2937">getById(slaId)</text><text x="408" y="298" font-size="11.5" fill="#1f2937">SLA ditemukan?</text><path d="M492 216V240" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M592 276H624" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="624" y="252" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="680" y="272" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">404</text><text x="680" y="290" font-size="11.5" text-anchor="middle" fill="#1f2937">Tidak ditemukan</text><rect x="392" y="336" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="408" y="360" font-size="13" font-weight="600" fill="#1f2937">RepairReportService</text><text x="408" y="378" font-size="11.5" fill="#1f2937">getBySla(slaId)</text><text x="408" y="394" font-size="11.5" fill="#1f2937">Tidak dipakai laporan?</text><path d="M492 312V336" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M592 372H624" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="624" y="348" width="112" height="48" rx="8" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="680" y="368" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">409</text><text x="680" y="386" font-size="11.5" text-anchor="middle" fill="#1f2937">Dipakai laporan</text><rect x="392" y="432" width="200" height="72" rx="8" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="408" y="456" font-size="13" font-weight="600" fill="#1f2937">SLAService</text><text x="408" y="474" font-size="11.5" fill="#1f2937">remove(slaId)</text><text x="408" y="490" font-size="11.5" fill="#1f2937">Hapus baris di tabel slas</text><path d="M492 408V432" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><path d="M492 504V528" fill="none" stroke="#9aa3b0" stroke-width="1.25" marker-end="url(#orch-a)"/><rect x="392" y="528" width="200" height="32" rx="16" fill="#fff" stroke="#9aa3b0" stroke-width="1.25"/><text x="492" y="548" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1f2937">200 OK · id, code, deleted</text><rect x="24" y="582" width="16" height="12" rx="3" fill="#e3eafc" stroke="#1d4ed8" stroke-width="2"/><text x="48" y="592" font-size="11.5" fill="#1f2937">Underlying service yang dipanggil ManageSLAService</text><rect x="392" y="582" width="16" height="12" rx="3" fill="#fde4e1" stroke="#b42318" stroke-width="1.25"/><text x="416" y="592" font-size="11.5" fill="#1f2937">Berhenti dan kirim status error</text><text x="24" y="620" font-size="11.5" fill="#5b6472">Panah ke bawah: lanjut bila jawabannya ya. Panah ke kanan: berhenti bila tidak.</text></svg><figcaption><b>Gambar 3.</b> Orkestrasi Tambah dan Hapus SLA. Kotak biru adalah underlying service; kapsul adalah request dan respons ManageSLAService; kotak merah adalah titik berhenti dengan status code yang dikirim ke klien.</figcaption></figure>
+<table>
+  <thead><tr><th>Langkah</th><th>Underlying service</th><th>Gagal bila</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Cek hak akses</td><td>AuthorizationService.verifyAccess</td><td>Role tidak punya izin create/update/delete</td><td>403</td></tr>
+    <tr><td>Validasi data</td><td>ValidateSLAService.validate</td><td>Ada field yang tidak valid</td><td>422</td></tr>
+    <tr><td>Pastikan kode unik</td><td>SLAService.codeExists + CodeGeneratorService.generate (maks. 3 kali)</td><td>Semua percobaan menghasilkan kode yang sudah dipakai</td><td>409</td></tr>
+    <tr><td>Simpan</td><td>SLAService.create / update</td><td>Kode atau kombinasi bentrok di database</td><td>409</td></tr>
+    <tr><td>Cek relasi (hapus)</td><td>RepairReportService.getBySla</td><td>Masih ada laporan yang memakai SLA</td><td>409</td></tr>
+    <tr><td>Pastikan SLA ada (ubah, hapus)</td><td>SLAService.getById</td><td>SLA tidak ditemukan</td><td>404</td></tr>
+  </tbody>
+</table>
+<p>Alur Ubah SLA sama dengan Tambah SLA tanpa langkah pembuatan kode, ditambah pengecekan SLA ada (404) sebelum validasi.</p>
+</section>
+
+
+<section class="chapter" id="s3">
+  <header class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title">
+      <h2>Video tutorial</h2>
+      <div class="ornament-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="chapter-icon"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fde7c2"/><rect x="22" y="34" width="76" height="52" rx="8" fill="#fff" stroke="#1b2a4a" stroke-width="3"/><path d="M52 48 L72 60 L52 72 Z" fill="#d97706" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/><line x1="44" y1="96" x2="76" y2="96" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="86" x2="60" y2="96" stroke="#1b2a4a" stroke-width="3"/></svg></div>
+  </header>
+  <p class="lead">Service yang dibahas di video adalah <b>ManageSLAService – Add SLA</b> (<code>POST /api/v1/sla-management-process</code>), karena service ini mengorkestrasi semua service lain di modul FR-26. Bab ini berisi garis besar materi video; tautannya ada di bab 4.</p>
+<div class="question"><span class="q-label">Soal</span><p>3. (a) Explain in a video tutorial (20 – 30 minutes) that explores the server-side and how you implement one of the services that is your responsibility using NodeJS. (Note: Your face must be visible when explaining; otherwise, the score will be ZERO.)</p></div>
+
+<h3 id="s3a">3a-i. Kegunaan, flowchart, dan desain service</h3>
+<div class="question"><span class="q-label">Soal</span><p>i. Explain one of the services that will be created (usability, flowchart, design).</p></div>
+<ul>
+  <li><b>Kegunaan:</b> Pimpinan menambah kebijakan SLA baru dalam satu request. Service menjamin hanya pengguna berwenang yang bisa menambah, kode SLA selalu unik, dan data selalu valid sebelum disimpan.</li>
+  <li><b>Flowchart:</b> mengikuti Gambar 3: cek hak akses → validasi → pastikan kode unik → simpan → kirim hasil.</li>
+  <li><b>Desain:</b> ManageSLAService tidak menulis SQL. Ia memanggil <code>authorizationService.verifyAccess</code>, <code>validateSlaService.validate</code>, <code>codeGeneratorService.generate</code>, <code>slaService.codeExists</code>, dan <code>slaService.create</code>.</li>
+</ul>
+
+<h3>3a-ii. Implementasi dengan Node.js</h3>
+<div class="question"><span class="q-label">Soal</span><p>ii. Explain how to implement it with NodeJS. How are input parameters obtained? How will the return value be communicated to a client-side script?</p></div>
+<p>Route <code>router.post('/sla-management-process', manage.add)</code> dipasang setelah middleware <code>authenticate</code>. Controller membaca <code>req.body</code> dan <code>req.user</code>, lalu meneruskannya ke service:</p>
+<pre><code><span class="c">// repair-management-system-api · src/controllers/slaManagementController.js</span>
+exports.add = asyncHandler(async (req, res) => {
+  const result = await manageSlaService.add(req.body || {}, req.user);
+  ok(res, result, 'Data SLA berhasil disimpan', 201);
+});</code></pre>
+<p>Service menjalankan langkah orkestrasi dan melempar <code>AppError</code> bila salah satu langkah gagal:</p>
+<pre><code><span class="c">// repair-management-system-api · src/services/manageSlaService.js</span>
+async function add(input, user) {
+  await ensureAccess(user.id, 'create');                  <span class="c">// 403</span>
+  const { valid, errors, data } = await validateSlaService.validate(input);
+  if (!valid) throw AppError.unprocessable('Data SLA tidak valid.', errors); <span class="c">// 422</span>
+  data.code = await resolveUniqueCode(data.code);         <span class="c">// 409 bila gagal 3x</span>
+  const sla = await slaService.create(data, user.id);     <span class="c">// 409 bila bentrok</span>
+  return { id: sla.id, code: sla.code, sla };
+}</code></pre>
+<ul>
+  <li><b>Input:</b> body JSON (<code>req.body</code>), identitas dari token JWT (<code>req.user</code>).</li>
+  <li><b>Nilai kembali:</b> fungsi <code>ok()</code> mengirim status 201 dan JSON <code>{success, message, data}</code>. Error ditangkap <code>asyncHandler</code> dan diteruskan ke <code>errorHandler</code>, yang mengirim status code dan <code>{success: false, message, errors}</code>.</li>
+  <li><b>Di klien:</b> <code>$fetch</code> di Nuxt melempar error untuk status 4xx/5xx, lalu <code>toApiError()</code> membaca status, pesan, dan error per field untuk ditampilkan.</li>
+</ul>
+
+<h3 id="s3a3">3a-iii. Skenario uji SUCCESS dan FAILED</h3>
+<div class="question"><span class="q-label">Soal</span><p>iii. Give an example of a SUCCESS test scenario and a FAILED scenario for the service. Explain each test scenario.</p></div>
+<p>Skenario dijalankan dengan koleksi Postman <code>postman/RMS-API.postman_collection.json</code> melalui Newman, terhadap MySQL 8.4 yang baru di-seed. Seluruh koleksi (40 request, 52 assertion) lulus, termasuk saat dijalankan dua kali berturut-turut.</p>
+<table class="compact">
+  <thead><tr><th>No.</th><th>Test Scenarios</th><th>Request</th><th>Expected Status Code</th><th>Expected Result</th><th>Actual Result</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Menambah SLA valid (Sanitasi + Kritis, 1 jam / 12 jam)</td><td>POST /sla-management-process</td><td>201</td><td>SLA tersimpan, mengembalikan <code>id</code> dan <code>code</code></td><td>201, <code>code</code> berformat <code>SLA-xxxx</code></td><td class="pass">Lulus</td></tr>
+    <tr><td>2</td><td>Data tidak valid (kategori kosong, target 0, target "abc")</td><td>POST /sla-management-process</td><td>422</td><td>Ditolak dengan pesan per field</td><td>422 dengan <code>errors</code> per field</td><td class="pass">Lulus</td></tr>
+    <tr><td>3</td><td>Menambah SLA oleh Teknisi (tanpa hak akses)</td><td>POST /sla-management-process</td><td>403</td><td>Akses ditolak</td><td>403</td><td class="pass">Lulus</td></tr>
+    <tr><td>4</td><td>Menambah SLA tanpa token</td><td>POST /sla-management-process</td><td>401</td><td>Diminta login</td><td>401</td><td class="pass">Lulus</td></tr>
+    <tr><td>5</td><td>Mengubah SLA yang baru dibuat</td><td>PUT /sla-management-process/:slaId</td><td>200</td><td>Data SLA diperbarui</td><td>200</td><td class="pass">Lulus</td></tr>
+    <tr><td>6</td><td>Mengubah SLA yang tidak ada (id 99999)</td><td>PUT /sla-management-process/99999</td><td>404</td><td>SLA tidak ditemukan</td><td>404</td><td class="pass">Lulus</td></tr>
+    <tr><td>7</td><td>Target penyelesaian &lt; target respons</td><td>PUT /sla-management-process/:slaId</td><td>422</td><td>Ditolak, data tidak diubah</td><td>422</td><td class="pass">Lulus</td></tr>
+    <tr><td>8</td><td>Menghapus SLA-0002 yang dipakai 1 laporan</td><td>DELETE /sla-management-process/2</td><td>409</td><td>Ditolak beserta alasan relasi</td><td>409 "SLA SLA-0002 tidak dapat dihapus karena masih digunakan oleh 1 laporan kerusakan."</td><td class="pass">Lulus</td></tr>
+    <tr><td>9</td><td>Menghapus SLA tanpa relasi</td><td>DELETE /sla-management-process/:slaId</td><td>200</td><td>SLA terhapus</td><td>200</td><td class="pass">Lulus</td></tr>
+    <tr><td>10</td><td>Menghapus SLA yang sudah dihapus</td><td>DELETE /sla-management-process/:slaId</td><td>404</td><td>SLA tidak ditemukan</td><td>404</td><td class="pass">Lulus</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>Skenario 1 (SUCCESS)</b> membuktikan alur utama orkestrasi berjalan sampai simpan.</li>
+  <li><b>Skenario 2 dan 7</b> membuktikan ValidateSLAService menghentikan proses sebelum data masuk database.</li>
+  <li><b>Skenario 3 dan 4</b> membuktikan AuthorizationService dan middleware <code>authenticate</code> bekerja.</li>
+  <li><b>Skenario 8</b> membuktikan RepairReportService dipanggil sebelum penghapusan, sesuai flowchart FR-26.4.</li>
+</ul>
+
+<h3 id="s3a4">3a-iv. Pengujian dengan Postman</h3>
+<div class="question"><span class="q-label">Soal</span><p>iv. Then, show the testing with Postman (or a similar application). Don't forget to include a screenshot.</p></div>
+<ol>
+  <li>Import <code>postman/RMS-API.postman_collection.json</code> (environment <code>RMS.postman_environment.json</code> opsional).</li>
+  <li>Jalankan folder <b>Auth → Login - Pimpinan</b>. Script test menyimpan token ke variabel koleksi <code>token</code>.</li>
+  <li>Jalankan folder <b>1-3. ManageSLAService</b>, atau seluruh koleksi lewat <b>Run collection</b>.</li>
+</ol>
+<div class="shot"><span class="todo">[Tangkapan layar]</span> Postman: request "1. Add SLA (201)" beserta tab Test Results</div>
+<div class="shot"><span class="todo">[Tangkapan layar]</span> Postman: "3. Delete SLA - masih punya relasi (409)" dan ringkasan Collection Runner</div>
+
+<h3 id="s3b">3b. Sisi client: aplikasi web</h3>
+<div class="question"><span class="q-label">Soal</span><p>(b) Explain in your video tutorial that discusses how you use the service on a client-side basis using a web application or a mobile phone. Choose one according to your programming skills.</p></div>
+<p>Klien yang dipakai adalah aplikasi web Nuxt 4 + shadcn-vue di repo <span class="repo web">Web</span> <code>repair-management-system</code>. Klien ini memanggil API dari repo <span class="repo api">API</span> <code>repair-management-system-api</code> lewat alamat di <code>NUXT_PUBLIC_API_BASE</code>.</p>
+<h4>3b-i. Skenario demo</h4>
+<div class="question"><span class="q-label">Soal</span><p>i. Explain the scenario that will be used for the demo. Provide at least two scenarios, for example, a SUCCESS and a FAILED scenario.</p></div>
+<table>
+  <thead><tr><th>No</th><th>Skenario</th><th>Langkah</th><th>Hasil yang diharapkan</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>SUCCESS: tambah SLA</td><td>Login sebagai Pimpinan → Tambah SLA → pilih Sanitasi, Sedang, 6 jam, 72 jam → Simpan</td><td>Toast "Data SLA SLA-0006 berhasil disimpan.", baris baru muncul, total bertambah</td></tr>
+    <tr><td>2</td><td>FAILED: form kosong</td><td>Tambah SLA → langsung Simpan</td><td>Pesan merah di setiap field wajib, data tidak disimpan</td></tr>
+    <tr><td>3</td><td>FAILED: hapus SLA yang dipakai laporan</td><td>Menu aksi SLA-0002 → Hapus → konfirmasi</td><td>Toast merah berisi alasan: masih digunakan oleh 1 laporan</td></tr>
+    <tr><td>4</td><td>FAILED: tanpa hak akses</td><td>Login sebagai Teknisi</td><td>Kartu "Akses ditolak"</td></tr>
+  </tbody>
+</table>
+<h4 class="new-page">3b-ii. Kode aplikasi yang didemokan</h4>
+<div class="question"><span class="q-label">Soal</span><p>ii. Show and explain the application coding that will be demonstrated.</p></div>
+<table>
+  <thead><tr><th>File (repo Web)</th><th>Isi yang dijelaskan</th></tr></thead>
+  <tbody>
+    <tr><td><code>app/composables/useApi.ts</code></td><td>Klien HTTP: menambahkan header <code>Authorization</code>, menangani 401, dan <code>toApiError()</code></td></tr>
+    <tr><td><code>app/composables/useAuth.ts</code>, <code>useToken.ts</code></td><td>Login, simpan token, ambil profil</td></tr>
+    <tr><td><code>app/pages/index.vue</code></td><td>Cek hak akses, daftar SLA, pencarian, <code>startAdd()</code> yang membuat kode dan mengecek keunikannya</td></tr>
+    <tr><td><code>app/components/sla/SlaFormDialog.vue</code></td><td>Form Tambah/Ubah: validasi lewat <code>/sla-validation</code>, lalu simpan lewat <code>/sla-management-process</code>, konfirmasi "Lanjutkan pengisian?"</td></tr>
+    <tr><td><code>app/components/sla/SlaDeleteDialog.vue</code></td><td>Konfirmasi hapus dan tampilan alasan gagal (409)</td></tr>
+  </tbody>
+</table>
+<pre><code><span class="c">// repair-management-system · app/components/sla/SlaFormDialog.vue (disederhanakan)</span>
+await api('/sla-validation', { method: 'POST', body: payload() })   <span class="c">// 422 → error per field</span>
+const res = await api('/sla-management-process', { method: 'POST', body })
+toast.success(`Data SLA ${res.data.sla.code} berhasil disimpan.`)</code></pre>
+<h4>3b-iii. Hasil skenario</h4>
+<div class="question"><span class="q-label">Soal</span><p>iii. Show that the scenario is as expected.</p></div>
+<p>Keempat skenario di 3b-i sudah dicoba di browser dan hasilnya sesuai harapan: SLA-0006 tersimpan, form kosong memunculkan pesan per field, penghapusan SLA-0002 ditolak dengan alasan relasi, dan akun Teknisi melihat "Akses ditolak".</p>
+<div class="shot"><span class="todo">[Tangkapan layar]</span> Skenario 1 dan 2: toast berhasil dan pesan validasi per field</div>
+<div class="shot"><span class="todo">[Tangkapan layar]</span> Skenario 3 dan 4: toast gagal hapus dan kartu "Akses ditolak"</div>
+</section>
+
+
+<section class="chapter" id="s4">
+  <header class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title">
+      <h2>Lampiran</h2>
+      <div class="ornament-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="chapter-icon"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fde7c2"/><rect x="40" y="30" width="50" height="62" rx="6" fill="#e3eafc" stroke="#1b2a4a" stroke-width="3" transform="rotate(8 65 61)"/><rect x="30" y="32" width="50" height="62" rx="6" fill="#fff" stroke="#1b2a4a" stroke-width="3"/><path d="M44 40 v34 a8 8 0 0 0 16 0 v-30 a5 5 0 0 0 -10 0 v28" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+  </header>
+  
+<div class="question"><span class="q-label">Soal</span><p>4. Attachment.</p></div>
+<table>
+  <thead><tr><th>No</th><th>Description</th><th>Link</th></tr></thead>
+  <tbody>
+    <tr><td>a.</td><td>Video tutorial on YouTube (compulsory, public)</td><td><span class="todo">[Tautan YouTube]</span></td></tr>
+    <tr><td>b.</td><td>Source code on GitHub (compulsory)</td><td><span class="link-line"><span class="repo api">API</span> Backend <code>repair-management-system-api</code>: <span class="todo">[Tautan GitHub]</span></span><span class="link-line"><span class="repo web">Web</span> Frontend <code>repair-management-system</code>: <span class="todo">[Tautan GitHub]</span></span></td></tr>
+    <tr><td>c.</td><td>Web hosting (optional)</td><td>Tidak ada; aplikasi dijalankan lokal (API port 4000, web port 3000)</td></tr>
+    <tr><td>d.</td><td>Another attachment (optional)</td><td>Koleksi Postman <code>postman/RMS-API.postman_collection.json</code> dan environment <code>postman/RMS.postman_environment.json</code> (di repo backend); hasil tugas sebelumnya di Lampiran A dan B</td></tr>
+  </tbody>
+</table>
+
+<h3 id="la">Lampiran A. Daftar endpoint API (tugas sebelumnya)</h3>
+<p>Rancangan 13 endpoint dari tugas sebelumnya. Semua endpoint ini diimplementasikan apa adanya. Penambahannya hanya endpoint login, profil, dan data dropdown, serta 401/403 pada endpoint <code>/slas</code> karena endpoint tersebut juga dilindungi login dan hak akses.</p>
+<div class="shot"><span class="todo">[Gambar]</span> Tabel endpoint dari tugas sebelumnya (No, Service, Operation, Method, Endpoint, Request, Response, Status Code)</div>
+
+<h3 id="lb">Lampiran B. Flowchart proses bisnis FR-26 (tugas sebelumnya)</h3>
+<p>Flowchart Mengelola Kebijakan SLA dengan empat cabang: Tambah, Lihat, Ubah, dan Hapus. Setiap keputusan di flowchart ini dipetakan ke service di bagian 2e.</p>
+<div class="shot" style="height:90mm"><span class="todo">[Gambar]</span> Flowchart "Proses Bisnis Mengelola Kebijakan SLA (FR-26)"</div>
+
+<h3 id="lc">Lampiran C. Struktur repositori dan cara menjalankan</h3>
+<p>Aplikasi dipecah menjadi dua repositori yang bisa diunggah dan dijalankan terpisah. Frontend berkomunikasi dengan backend hanya lewat REST API.</p>
+<table>
+  <thead><tr><th>Repositori</th><th>Isi</th><th>Folder utama</th></tr></thead>
+  <tbody>
+    <tr><td><span class="repo api">API</span> <code>repair-management-system-api</code></td><td>REST API Express.js 5, mysql2, JWT, bcryptjs; skema dan seed MySQL; koleksi uji Postman</td><td><code>src/</code>, <code>scripts/</code>, <code>database/</code>, <code>postman/</code></td></tr>
+    <tr><td><span class="repo web">Web</span> <code>repair-management-system</code></td><td>Frontend Nuxt 4, shadcn-vue, Tailwind CSS v4; laporan ini</td><td><code>app/</code>, <code>docs/laporan/</code></td></tr>
+  </tbody>
+</table>
+<h4>Backend (repo API)</h4>
+<ol>
+  <li><code>cd repair-management-system-api</code>, salin <code>.env.example</code> menjadi <code>.env</code>, isi <code>DB_USER</code>/<code>DB_PASSWORD</code> dan <code>JWT_SECRET</code>.</li>
+  <li><code>npm install</code> lalu <code>npm run db:setup</code> untuk membuat tabel dan data awal.</li>
+  <li><code>npm run dev</code> (port 4000). Cek dengan <code>GET http://localhost:4000/api/v1/health</code>.</li>
+</ol>
+<h4>Frontend (repo Web)</h4>
+<ol>
+  <li><code>cd repair-management-system</code>, salin <code>.env.example</code> menjadi <code>.env</code> bila alamat API bukan <code>http://localhost:4000/api/v1</code> (<code>NUXT_PUBLIC_API_BASE</code>).</li>
+  <li><code>npm install</code> lalu <code>npm run dev</code> (port 3000). Bila frontend berjalan di alamat lain, tambahkan alamat itu ke <code>CORS_ORIGIN</code> di <code>.env</code> backend.</li>
+  <li>Akun demo, password <code>password123</code>: <code>pimpinan@rms.test</code> (akses penuh SLA), <code>teknisi@rms.test</code> dan <code>pelapor@rms.test</code> (akses SLA ditolak).</li>
+</ol>
+<div class="end-ornament">◆ ◆ ◆</div>
+</section>
+
+</body>
+</html>
