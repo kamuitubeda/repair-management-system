@@ -72,16 +72,3 @@ Password semua akun: `password123`
 | **Lihat** | Dialog detail (`GET /slas/:slaId`) |
 | **Ubah** | Form terisi data lama, alur validasi sama, `PUT /sla-management-process/:slaId` |
 | **Hapus**: konfirmasi → validasi relasi → gagal dengan alasan | AlertDialog, `DELETE /sla-management-process/:slaId` (409 bila masih dipakai laporan) |
-
-## Mengunggah ke GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: RMS Web"
-git branch -M main
-git remote add origin https://github.com/<username>/repair-management-system.git
-git push -u origin main
-```
-
-File `.env`, `node_modules/`, `.nuxt/` dan `.output/` sudah diabaikan lewat `.gitignore`.
